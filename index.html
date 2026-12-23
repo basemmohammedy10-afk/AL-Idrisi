@@ -301,18 +301,33 @@ phoneGames=phoneGames.map(g=>{
 localStorage.setItem(PHONE_GAMES_KEY,JSON.stringify(phoneGames));
 function savePhoneGames(){localStorage.setItem(PHONE_GAMES_KEY,JSON.stringify(phoneGames));renderPhoneGames()}
 function addPhoneGame(){const name=document.getElementById('newGameName').value.trim(),pkg=document.getElementById('newGamePackage').value.trim(),url=document.getElementById('newGameUrl').value.trim();if(!name){alert(tr('gameNameLabel'));return}if(!pkg&&!url){alert(tr('needLaunchInfo'));return}if(pkg&&!/^[A-Za-z0-9_]+(\.[A-Za-z0-9_]+)+$/.test(pkg)){alert('Package ID format: com.example.game');return}if(url&&!/^(https?:|intent:|[a-zA-Z][a-zA-Z0-9+.-]*:)/.test(url)){alert('Enter a valid app or web link.');return}if(phoneGames.some(g=>(pkg&&g.packageId===pkg)||(url&&g.launchUrl===url))){alert(tr('gameExists'));return}phoneGames.push({id:makeId(),name,packageId:pkg,launchUrl:url,addedAt:Date.now()});savePhoneGames();document.getElementById('newGameName').value='';document.getElementById('newGamePackage').value='';document.getElementById('newGameUrl').value='';alert(tr('gameAdded'))}
+
 function launchPhoneGame(id){
-  const g=phoneGames.find(x=>x.id===id);if(!g)return;
-  // Prefer Android's launcher intent whenever a package ID is present.
-  // Deliberately do not use a Play Store fallback: a failed launch should not send the user to the store.
-  if(g.packageId){
-    const intent='intent://launch/#Intent;scheme=samgame;package='+encodeURIComponent(g.packageId)+';action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end';
-    window.location.href=intent;
+  const g = phoneGames.find(x => x.id === id);
+  if (!g) return;
+
+  const packageId = (g.packageId || '').trim();
+
+  if (packageId) {
+    const intent =
+      'intent://#Intent;' +
+      'action=android.intent.action.MAIN;' +
+      'category=android.intent.category.LAUNCHER;' +
+      'package=' + packageId + ';' +
+      'end';
+
+    window.location.href = intent;
     return;
   }
-  if(g.launchUrl){window.location.href=g.launchUrl;return;}
+
+  if (g.launchUrl) {
+    window.location.href = g.launchUrl;
+    return;
+  }
+
   alert(tr('needLaunchInfo'));
 }
+
 function removePhoneGame(id){if(!confirm(tr('removeGame')+'?'))return;phoneGames=phoneGames.filter(g=>g.id!==id);savePhoneGames()}
 function renderPhoneGames(){const area=document.getElementById('phoneGameList');if(!area)return;area.textContent='';if(!phoneGames.length){area.textContent=tr('noPhoneGames');return}phoneGames.forEach(g=>{const box=document.createElement('div');box.className='game-entry';const symbol=document.createElement('span');symbol.className='game-symbol';symbol.textContent='🎮';const meta=document.createElement('div');meta.className='game-meta';const title=document.createElement('strong');title.textContent=g.name;const small=document.createElement('small');small.textContent=g.packageId||g.launchUrl;meta.append(title,small);const launch=document.createElement('button');launch.className='action';launch.textContent=tr('launchGame');launch.onclick=()=>launchPhoneGame(g.id);const del=document.createElement('button');del.className='danger';del.textContent=tr('removeGame');del.onclick=()=>removePhoneGame(g.id);box.append(symbol,meta,launch,del);area.append(box)})}
 applyLanguage();renderAll();
