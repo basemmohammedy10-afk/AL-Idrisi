@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>الإدريسي | Al-Idrisi</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #101827;
+      color: white;
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 22px 18px;
+      background: #182438;
+      border-bottom: 1px solid #34445d;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: bold;
+      color: #62d6a5;
+    }
+
+    button {
+      border: 1px solid #62d6a5;
+      background: transparent;
+      color: #62d6a5;
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    main {
+      max-width: 700px;
+      margin: auto;
+      padding: 28px 18px;
+    }
+
+    .welcome {
+      text-align: center;
+      padding: 35px 15px;
+      background: #1b2a40;
+      border-radius: 18px;
+      border: 1px solid #34445d;
+    }
+
+    h1 {
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .welcome p {
+      color: #bdc9d9;
+      line-height: 1.8;
+    }
+
+    .status {
+      margin-top: 25px;
+      padding: 15px;
+      background: #182438;
+      border-radius: 12px;
+      color: #62d6a5;
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #8c9bb0;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">AL-IDRISI</div>
+    <button id="languageButton" onclick="changeLanguage()">
+      English
+    </button>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <h1 id="title">مرحباً بك في الإدريسي</h1>
+
+      <p id="description">
+        منصتك المساعدة لألعاب الاستراتيجية،
+        نعمل على بناء أدوات ذكية لتطوير تجربتك.
+      </p>
+    </section>
+
+    <div class="status" id="status">
+      🚀 الإصدار الأول قيد البناء
+    </div>
+  </main>
+
+  <footer id="footer">
+    الإدريسي © 2026
+  </footer>
+
+  <script>
+    let currentLanguage = "ar";
+
+    function changeLanguage() {
+      const isArabic = currentLanguage === "ar";
+
+      currentLanguage = isArabic ? "en" : "ar";
+
+      document.documentElement.lang = currentLanguage;
+      document.documentElement.dir = isArabic ? "ltr" : "rtl";
+
+      document.getElementById("title").textContent =
+        isArabic ? "Welcome to Al-Idrisi" : "مرحباً بك في الإدريسي";
+
+      document.getElementById("description").textContent =
+        isArabic
+        ? "Your assistant platform for strategy games. We are building smart tools to improve your gaming experience."
+        : "منصتك المساعدة لألعاب الاستراتيجية، نعمل على بناء أدوات ذكية لتطوير تجربتك.";
+
+      document.getElementById("status").textContent =
+        isArabic ? "🚀 First version is under development" : "🚀 الإصدار الأول قيد البناء";
+
+      document.getElementById("footer").textContent =
+        isArabic ? "Al-Idrisi © 2026" : "الإدريسي © 2026";
+
+      document.getElementById("languageButton").textContent =
+        isArabic ? "العربية" : "English";
+    }
+  </script>
+
+</body>
+</html>
