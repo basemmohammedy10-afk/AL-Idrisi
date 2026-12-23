@@ -4,320 +4,198 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101a19">
-<title>الإدريسي | AL-Idrisi</title>
+<meta name="theme-color" content="#101b35">
+<title>彡Sam彡 Game Agent</title>
 <style>
-:root {
-  --bg:#101a19;
-  --panel:#192725;
-  --panel2:#20332f;
-  --green:#65d6ad;
-  --text:#f0f7f4;
-  --muted:#a5b8b1;
-  --border:#30443e;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,Tahoma,sans-serif;
-}
-header {
-  padding:22px 18px;
-  background:linear-gradient(135deg,#1c3931,#142421);
-  border-bottom:1px solid var(--border);
-}
-.top {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-}
-.logo {font-size:27px;font-weight:bold;color:var(--green)}
-.sub {color:var(--muted);font-size:13px;margin-top:7px}
-button,select {
-  font:inherit;
-  cursor:pointer;
-}
-.lang {
-  background:var(--panel2);
-  border:1px solid var(--border);
-  color:var(--green);
-  padding:9px 13px;
-  border-radius:10px;
-}
-main {max-width:900px;margin:auto;padding:18px}
-.welcome {
-  padding:20px;
-  border-radius:17px;
-  background:var(--panel);
-  border:1px solid var(--border);
-  margin-bottom:20px;
-}
-.welcome h2 {margin:0 0 9px;color:var(--green)}
-.welcome p {color:var(--muted);line-height:1.8;margin:0}
-.section-title {font-size:18px;margin:24px 0 13px}
-.game-box {
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:16px;
-}
-select {
-  width:100%;
-  padding:13px;
-  margin-top:10px;
-  border-radius:10px;
-  background:var(--panel2);
-  color:var(--text);
-  border:1px solid var(--border);
-}
-.grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-}
-.card {
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:17px 14px;
-  min-height:125px;
-  text-align:right;
-  color:var(--text);
-  transition:.2s;
-}
-.card:active {transform:scale(.98)}
-.card .emoji {font-size:27px}
-.card h3 {font-size:16px;margin:10px 0 6px}
-.card p {font-size:12px;color:var(--muted);line-height:1.6;margin:0}
-.card.active {border-color:var(--green)}
-.panel {
-  display:none;
-  background:var(--panel);
-  border:1px solid var(--border);
-  padding:20px;
-  border-radius:15px;
-  margin-top:18px;
-}
-.panel.show {display:block}
-.panel h2 {color:var(--green);margin-top:0}
-.panel p {color:var(--muted);line-height:1.8}
-.action {
-  background:var(--green);
-  color:#10221c;
-  border:0;
-  padding:11px 16px;
-  border-radius:10px;
-  font-weight:bold;
-  margin-top:8px;
-}
-footer {
-  text-align:center;
-  color:var(--muted);
-  font-size:12px;
-  padding:30px 10px;
-}
-@media(max-width:420px) {
-  main {padding:13px}
-  .grid {gap:9px}
-  .card {padding:13px 10px}
-}
+:root{--bg:#0b1224;--panel:#151f38;--gold:#e8bd62;--blue:#315baf;--text:#f5f2e9;--muted:#aab5ca}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#1b3158,#0b1224 55%);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
+header{text-align:center;padding:28px 15px 20px;border-bottom:1px solid #b58a3c55}
+.crown{font-size:38px;color:var(--gold)}
+.logo{font-size:27px;font-weight:bold;color:var(--gold);letter-spacing:1px}
+.subtitle{color:var(--muted);font-size:13px;margin-top:9px}
+.topbar{display:flex;justify-content:center;gap:10px;padding:15px;flex-wrap:wrap}
+select,button,input{font:inherit}
+select,.smallbtn{background:#1b2b4c;color:white;border:1px solid #52668b;border-radius:10px;padding:10px}
+.container{max-width:850px;margin:auto;padding:12px}
+.welcome{background:linear-gradient(120deg,#1d3766,#17213b);border:1px solid #bd984e66;border-radius:17px;padding:20px;margin:10px 0 18px}
+.welcome h2{color:var(--gold);margin:0 0 9px}
+.welcome p{color:#d1d9e8;line-height:1.7;margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:linear-gradient(145deg,#192746,#121b30);border:1px solid #52668b66;border-radius:15px;padding:18px 12px;text-align:center;cursor:pointer;min-height:112px}
+.card:active{transform:scale(.98)}
+.card .emoji{font-size:27px}
+.card h3{font-size:15px;margin:9px 0 5px;color:var(--gold)}
+.card p{font-size:12px;color:var(--muted);margin:0}
+.panel{display:none;background:#151f38;border:1px solid #bd984e77;border-radius:16px;padding:18px;margin-top:18px}
+.panel.active{display:block}
+.panel h2{color:var(--gold);font-size:19px}
+input,.fieldselect{width:100%;padding:12px;margin:6px 0 12px;background:#0c162b;color:white;border:1px solid #52668b;border-radius:9px}
+label{display:block;color:#cbd5e6;font-size:13px;margin-top:7px}
+.action{background:linear-gradient(120deg,#c99b45,#f0d48b);color:#17213b;border:0;border-radius:10px;padding:12px 18px;font-weight:bold;cursor:pointer;margin:5px 0}
+.secondary{background:#263b61;color:white;border:1px solid #637ba7;border-radius:9px;padding:10px;cursor:pointer}
+.hero{background:#0d1830;border:1px solid #405578;border-radius:10px;padding:12px;margin:9px 0}
+.hero strong{color:var(--gold)}
+.muted{color:var(--muted);font-size:13px;line-height:1.7}
+footer{text-align:center;color:#8997b0;padding:25px 10px;font-size:12px}
+hr{border:0;border-top:1px solid #52668b55;margin:16px 0}
+@media(max-width:420px){.logo{font-size:23px}.grid{gap:9px}.card{padding:14px 8px}}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="top">
-    <div>
-      <div class="logo">⚔️ الإدريسي</div>
-      <div class="sub" data-ar="مساعدك الذكي لألعاب الاستراتيجية"
-           data-en="Your smart strategy gaming assistant">
-        مساعدك الذكي لألعاب الاستراتيجية
-      </div>
-    </div>
-    <button class="lang" onclick="changeLanguage()">English</button>
-  </div>
+<div class="crown">♛</div>
+<div class="logo">彡Sam彡 Game Agent</div>
+<div class="subtitle" id="subtitle">مساعدك الذكي للألعاب الاستراتيجية</div>
 </header>
 
-<main>
-  <section class="welcome">
-    <h2 data-ar="مرحباً بك في الإدريسي"
-        data-en="Welcome to AL-Idrisi">مرحباً بك في الإدريسي</h2>
-    <p data-ar="منصة واحدة تجمع أدواتك ومعلوماتك ومساعدك الاستراتيجي في مكان واحد."
-       data-en="One platform bringing your tools, information and strategy assistant together.">
-       منصة واحدة تجمع أدواتك ومعلوماتك ومساعدك الاستراتيجي في مكان واحد.
-    </p>
-  </section>
+<div class="topbar">
+<button class="smallbtn" onclick="toggleLanguage()" id="langBtn">English</button>
+<select id="gameSelect" onchange="saveGame()">
+<option value="Wolf War">Wolf War</option>
+<option value="Game 2">Game 2</option>
+<option value="Game 3">Game 3</option>
+</select>
+</div>
 
-  <h3 class="section-title" data-ar="🎮 اختر لعبتك" data-en="🎮 Choose your game">
-    🎮 اختر لعبتك
-  </h3>
-  <div class="game-box">
-    <label data-ar="اللعبة الحالية" data-en="Current game">اللعبة الحالية</label>
-    <select id="gameSelect" onchange="saveGame()">
-      <option value="Wolf War">Wolf War</option>
-      <option value="Game 2">لعبة استراتيجية أخرى</option>
-      <option value="Game 3">لعبة أخرى</option>
-    </select>
-  </div>
+<main class="container">
+<section class="welcome">
+<h2 id="welcomeTitle">مرحباً بك في عالمك الاستراتيجي</h2>
+<p id="welcomeText">منصة واحدة لتنظيم أبطالك، تطوير تشكيلاتك، متابعة التحديثات، وتحسين خططك في ألعابك المفضلة.</p>
+</section>
 
-  <h3 class="section-title" data-ar="🧭 أقسام الإدريسي" data-en="🧭 AL-Idrisi tools">
-    🧭 أقسام الإدريسي
-  </h3>
+<div class="grid">
+<div class="card" onclick="openPanel('heroes')"><div class="emoji">🦸</div><h3 id="c1">الأبطال</h3><p id="d1">إدارة وتطوير الأبطال</p></div>
+<div class="card" onclick="openPanel('formations')"><div class="emoji">⚔️</div><h3 id="c2">التشكيلات</h3><p id="d2">الهجوم والدفاع</p></div>
+<div class="card" onclick="openPanel('reader')"><div class="emoji">📷</div><h3 id="c3">قارئ الصور</h3><p id="d3">إضافة معلومات من الصور</p></div>
+<div class="card" onclick="openPanel('updates')"><div class="emoji">📜</div><h3 id="c4">التحديثات والمهام</h3><p id="d4">فهم التحديثات وتنظيم المهام</p></div>
+<div class="card" onclick="openPanel('data')"><div class="emoji">💾</div><h3 id="c5">بياناتي</h3><p id="d5">بياناتك المحفوظة</p></div>
+<div class="card" onclick="openPanel('assistant')"><div class="emoji">🧠</div><h3 id="c6">المساعد الاستراتيجي</h3><p id="d6">خطط ونصائح ذكية</p></div>
+</div>
 
-  <div class="grid">
-    <button class="card" onclick="openPanel('heroes')">
-      <div class="emoji">🦸</div>
-      <h3 data-ar="الأبطال والتشكيلات" data-en="Heroes & Formations">الأبطال والتشكيلات</h3>
-      <p data-ar="إدارة الأبطال والمستويات والنجوم والقوة"
-         data-en="Manage heroes, levels, stars and power">
-         إدارة الأبطال والمستويات والنجوم والقوة
-      </p>
-    </button>
+<section class="panel" id="heroes">
+<h2 id="heroTitle">إدارة الأبطال</h2>
+<p class="muted" id="heroDesc">أضف أبطالك وسجّل مستوياتهم ونجومهم. تُحفظ البيانات على هذا الجهاز.</p>
+<label id="nameLabel">اسم البطل</label>
+<input id="heroName" placeholder="مثال: Brander">
+<label id="rarityLabel">الندرة</label>
+<select id="heroRarity" class="fieldselect"><option>أسطوري</option><option>ملحمي</option><option>نادر</option></select>
+<label id="levelLabel">المستوى</label>
+<input id="heroLevel" type="number" min="1" max="200" placeholder="100">
+<label id="starsLabel">النجوم</label>
+<input id="heroStars" type="number" min="0" max="10" step="0.5" placeholder="3">
+<label id="typeLabel">الفئة</label>
+<select id="heroType" class="fieldselect"><option>شمسي</option><option>قمري</option><option>نجمي</option><option>غير محدد</option></select>
+<button class="action" onclick="addHero()" id="addHeroBtn">حفظ البطل</button>
+<div id="heroList"></div>
+</section>
 
-    <button class="card" onclick="openPanel('images')">
-      <div class="emoji">📷</div>
-      <h3 data-ar="قارئ الصور" data-en="Image Reader">قارئ الصور</h3>
-      <p data-ar="استخراج معلومات اللعبة من الصور أو إدخالها يدوياً"
-         data-en="Extract game information from screenshots or enter it manually">
-         استخراج معلومات اللعبة من الصور أو إدخالها يدوياً
-      </p>
-    </button>
+<section class="panel" id="formations">
+<h2 id="formationTitle">التشكيلات</h2>
+<p class="muted" id="formationText">هنا سنبني نظام تشكيلات الهجوم والدفاع، ونقارن الأبطال ونوزع الموارد بطريقة أفضل.</p>
+</section>
 
-    <button class="card" onclick="openPanel('updates')">
-      <div class="emoji">📰</div>
-      <h3 data-ar="التحديثات والمهام" data-en="Updates & Missions">التحديثات والمهام</h3>
-      <p data-ar="قراءة التحديثات وتحويل المهام إلى خطط"
-         data-en="Read updates and turn missions into plans">
-         قراءة التحديثات وتحويل المهام إلى خطط
-      </p>
-    </button>
+<section class="panel" id="reader">
+<h2 id="readerTitle">قارئ الصور</h2>
+<p class="muted" id="readerText">ستتم إضافة إمكانية قراءة صور الأبطال وبيانات اللعبة في مرحلة لاحقة. حالياً يمكنك إدخال بيانات الأبطال يدوياً من قسم الأبطال.</p>
+</section>
 
-    <button class="card" onclick="openPanel('storage')">
-      <div class="emoji">💾</div>
-      <h3 data-ar="بياناتي" data-en="My Data">بياناتي</h3>
-      <p data-ar="إدارة بياناتك وحفظها على جهازك"
-         data-en="Manage and save your data on your device">
-         إدارة بياناتك وحفظها على جهازك
-      </p>
-    </button>
+<section class="panel" id="updates">
+<h2 id="updatesTitle">التحديثات والمهام</h2>
+<p class="muted" id="updatesText">سيكون هذا القسم مخصصاً لمتابعة تحديثات الألعاب وشرح المهام الجديدة وتحويلها إلى خطوات عملية. يحتاج جلب التحديثات إلى اتصال بالإنترنت.</p>
+</section>
 
-    <button class="card" onclick="openPanel('strategy')">
-      <div class="emoji">🧠</div>
-      <h3 data-ar="المساعد الاستراتيجي" data-en="Strategy Assistant">المساعد الاستراتيجي</h3>
-      <p data-ar="أدوات التخطيط والتحليل والمقارنة"
-         data-en="Planning, analysis and comparison tools">
-         أدوات التخطيط والتحليل والمقارنة
-      </p>
-    </button>
+<section class="panel" id="data">
+<h2 id="dataTitle">بياناتي</h2>
+<p class="muted" id="dataText">بيانات الأبطال محفوظة محلياً على هذا الجهاز في هذه النسخة التجريبية.</p>
+<button class="secondary" onclick="exportData()" id="exportBtn">تصدير نسخة احتياطية</button>
+</section>
 
-    <button class="card" onclick="openPanel('manual')">
-      <div class="emoji">✍️</div>
-      <h3 data-ar="إدخال يدوي" data-en="Manual Entry">إدخال يدوي</h3>
-      <p data-ar="إضافة معلومات اللعبة بنفسك"
-         data-en="Add your game information yourself">
-         إضافة معلومات اللعبة بنفسك
-      </p>
-    </button>
-  </div>
-
-  <section id="heroes" class="panel">
-    <h2 data-ar="🦸 الأبطال والتشكيلات" data-en="🦸 Heroes & Formations">🦸 الأبطال والتشكيلات</h2>
-    <p data-ar="هنا سنبني نظام تسجيل الأبطال ومستوياتهم ونجومهم ومهاراتهم، ثم مقارنة التشكيلات."
-       data-en="Here we will build hero profiles, levels, stars, skills and formation comparisons.">
-       هنا سنبني نظام تسجيل الأبطال ومستوياتهم ونجومهم ومهاراتهم، ثم مقارنة التشكيلات.
-    </p>
-  </section>
-
-  <section id="images" class="panel">
-    <h2 data-ar="📷 قارئ الصور" data-en="📷 Image Reader">📷 قارئ الصور</h2>
-    <p data-ar="سنضيف هنا رفع صور اللعبة وتحليلها واستخراج البيانات تلقائياً مع إمكانية تصحيح النتائج."
-       data-en="We will add screenshot upload, analysis and automatic data extraction with result correction.">
-       سنضيف هنا رفع صور اللعبة وتحليلها واستخراج البيانات تلقائياً مع إمكانية تصحيح النتائج.
-    </p>
-  </section>
-
-  <section id="updates" class="panel">
-    <h2 data-ar="📰 التحديثات والمهام" data-en="📰 Updates & Missions">📰 التحديثات والمهام</h2>
-    <p data-ar="سنضيف متابعة المصادر الرسمية وشرح التحديثات والفعاليات الجديدة وترتيب مهامك."
-       data-en="We will track official sources, explain updates and events, and organize your missions.">
-       سنضيف متابعة المصادر الرسمية وشرح التحديثات والفعاليات الجديدة وترتيب مهامك.
-    </p>
-  </section>
-
-  <section id="storage" class="panel">
-    <h2 data-ar="💾 بياناتي" data-en="💾 My Data">💾 بياناتي</h2>
-    <p data-ar="سننشئ قاعدة بيانات محلية لحفظ بياناتك على الهاتف وإتاحتها دون إنترنت."
-       data-en="We will create a local database to keep your information on your phone and available offline.">
-       سننشئ قاعدة بيانات محلية لحفظ بياناتك على الهاتف وإتاحتها دون إنترنت.
-    </p>
-  </section>
-
-  <section id="strategy" class="panel">
-    <h2 data-ar="🧠 المساعد الاستراتيجي" data-en="🧠 Strategy Assistant">🧠 المساعد الاستراتيجي</h2>
-    <p data-ar="سنضيف أدوات التحليل والتخطيط ومقارنة القوة والموارد لمساعدتك في اتخاذ القرارات."
-       data-en="We will add analysis, planning, power and resource comparison tools to help you make decisions.">
-       سنضيف أدوات التحليل والتخطيط ومقارنة القوة والموارد لمساعدتك في اتخاذ القرارات.
-    </p>
-  </section>
-
-  <section id="manual" class="panel">
-    <h2 data-ar="✍️ الإدخال اليدوي" data-en="✍️ Manual Entry">✍️ الإدخال اليدوي</h2>
-    <p data-ar="سنضيف نماذج لإدخال الأبطال والمستويات والقوة والتشكيلات يدوياً."
-       data-en="We will add forms to enter heroes, levels, power and formations manually.">
-       سنضيف نماذج لإدخال الأبطال والمستويات والقوة والتشكيلات يدوياً.
-    </p>
-  </section>
+<section class="panel" id="assistant">
+<h2 id="assistantTitle">المساعد الاستراتيجي</h2>
+<p class="muted" id="assistantText">هدفنا بناء مساعد يحلل بياناتك، يقترح أفضل التشكيلات، ويساعدك على ترتيب أولويات التطوير في ألعابك.</p>
+</section>
 </main>
 
-<footer>
-  AL-IDRISI © 2026 — <span data-ar="الإصدار الأول قيد التطوير"
-  data-en="First version under development">الإصدار الأول قيد التطوير</span>
-</footer>
+<footer>彡Sam彡 Game Agent · Your Smart Strategy Gaming Assistant<br>♛ Built for strategy players ♛</footer>
 
 <script>
-let language = localStorage.getItem("idrisi-language") || "ar";
+let lang=localStorage.getItem('samLang')||'ar';
+let heroes=JSON.parse(localStorage.getItem('samHeroes')||'[]');
 
-function applyLanguage() {
-  document.documentElement.lang = language;
-  document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
-
-  document.querySelectorAll("[data-ar]").forEach(element => {
-    element.textContent = element.getAttribute("data-" + language);
-  });
-
-  document.querySelector(".lang").textContent =
-    language === "ar" ? "English" : "العربية";
+function openPanel(id){
+document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
 }
-
-function changeLanguage() {
-  language = language === "ar" ? "en" : "ar";
-  localStorage.setItem("idrisi-language", language);
-  applyLanguage();
+function saveGame(){
+localStorage.setItem('samGame',document.getElementById('gameSelect').value);
 }
+document.getElementById('gameSelect').value=localStorage.getItem('samGame')||'Wolf War';
 
-function openPanel(id) {
-  document.querySelectorAll(".panel").forEach(panel => {
-    panel.classList.remove("show");
-  });
-  document.getElementById(id).classList.add("show");
-  document.getElementById(id).scrollIntoView({behavior:"smooth"});
+function addHero(){
+let name=document.getElementById('heroName').value.trim();
+let level=document.getElementById('heroLevel').value;
+let stars=document.getElementById('heroStars').value;
+if(!name){alert(lang==='ar'?'اكتب اسم البطل أولاً':'Enter the hero name first');return;}
+heroes.push({name,rarity:document.getElementById('heroRarity').value,level:level||'—',stars:stars||'—',type:document.getElementById('heroType').value});
+localStorage.setItem('samHeroes',JSON.stringify(heroes));
+document.getElementById('heroName').value='';
+document.getElementById('heroLevel').value='';
+document.getElementById('heroStars').value='';
+renderHeroes();
 }
-
-function saveGame() {
-  localStorage.setItem(
-    "idrisi-game",
-    document.getElementById("gameSelect").value
-  );
+function renderHeroes(){
+let list=document.getElementById('heroList');
+list.innerHTML='';
+if(!heroes.length){list.innerHTML='<p class="muted">'+(lang==='ar'?'لم تتم إضافة أبطال بعد.':'No heroes added yet.')+'</p>';return;}
+heroes.forEach((h,i)=>{
+let div=document.createElement('div');
+div.className='hero';
+let title=document.createElement('strong');title.textContent=h.name;
+let details=document.createElement('p');details.className='muted';
+details.textContent=h.rarity+' · '+h.type+' · '+(lang==='ar'?'المستوى: ':'Level: ')+h.level+' · '+(lang==='ar'?'النجوم: ':'Stars: ')+h.stars;
+let del=document.createElement('button');del.className='secondary';del.textContent=lang==='ar'?'حذف':'Delete';
+del.onclick=()=>{heroes.splice(i,1);localStorage.setItem('samHeroes',JSON.stringify(heroes));renderHeroes();};
+div.append(title,details,del);list.appendChild(div);
+});
 }
-
-const savedGame = localStorage.getItem("idrisi-game");
-if (savedGame) {
-  document.getElementById("gameSelect").value = savedGame;
+function exportData(){
+let blob=new Blob([JSON.stringify({heroes,game:localStorage.getItem('samGame')||'Wolf War'},null,2)],{type:'application/json'});
+let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Sam-Game-Agent-Backup.json';a.click();URL.revokeObjectURL(a.href);
 }
-
+function toggleLanguage(){
+lang=lang==='ar'?'en':'ar';
+localStorage.setItem('samLang',lang);
+applyLanguage();
+}
+function applyLanguage(){
+let ar=lang==='ar';
+document.documentElement.lang=lang;
+document.documentElement.dir=ar?'rtl':'ltr';
+document.getElementById('langBtn').textContent=ar?'English':'العربية';
+let words=ar?{
+subtitle:'مساعدك الذكي للألعاب الاستراتيجية',welcomeTitle:'مرحباً بك في عالمك الاستراتيجي',welcomeText:'منصة واحدة لتنظيم أبطالك، تطوير تشكيلاتك، متابعة التحديثات، وتحسين خططك في ألعابك المفضلة.',
+c1:'الأبطال',d1:'إدارة وتطوير الأبطال',c2:'التشكيلات',d2:'الهجوم والدفاع',c3:'قارئ الصور',d3:'إضافة معلومات من الصور',c4:'التحديثات والمهام',d4:'فهم التحديثات وتنظيم المهام',c5:'بياناتي',d5:'بياناتك المحفوظة',c6:'المساعد الاستراتيجي',d6:'خطط ونصائح ذكية',
+heroTitle:'إدارة الأبطال',heroDesc:'أضف أبطالك وسجّل مستوياتهم ونجومهم. تُحفظ البيانات على هذا الجهاز.',nameLabel:'اسم البطل',rarityLabel:'الندرة',levelLabel:'المستوى',starsLabel:'النجوم',typeLabel:'الفئة',addHeroBtn:'حفظ البطل',
+formationTitle:'التشكيلات',formationText:'هنا سنبني نظام تشكيلات الهجوم والدفاع، ونقارن الأبطال ونوزع الموارد بطريقة أفضل.',
+readerTitle:'قارئ الصور',readerText:'ستتم إضافة إمكانية قراءة صور الأبطال وبيانات اللعبة في مرحلة لاحقة. حالياً يمكنك إدخال بيانات الأبطال يدوياً من قسم الأبطال.',
+updatesTitle:'التحديثات والمهام',updatesText:'سيكون هذا القسم مخصصاً لمتابعة تحديثات الألعاب وشرح المهام الجديدة وتحويلها إلى خطوات عملية. يحتاج جلب التحديثات إلى اتصال بالإنترنت.',
+dataTitle:'بياناتي',dataText:'بيانات الأبطال محفوظة محلياً على هذا الجهاز في هذه النسخة التجريبية.',exportBtn:'تصدير نسخة احتياطية',
+assistantTitle:'المساعد الاستراتيجي',assistantText:'هدفنا بناء مساعد يحلل بياناتك، يقترح أفضل التشكيلات، ويساعدك على ترتيب أولويات التطوير في ألعابك.'
+}:{
+subtitle:'Your Smart Strategy Gaming Assistant',welcomeTitle:'Welcome to Your Strategy World',welcomeText:'One platform to organize heroes, build formations, follow updates and improve your plans across your favorite games.',
+c1:'Heroes',d1:'Manage and upgrade heroes',c2:'Formations',d2:'Attack and defense',c3:'Image Reader',d3:'Add information from images',c4:'Updates & Missions',d4:'Understand updates and organize tasks',c5:'My Data',d5:'Your saved data',c6:'Strategy Assistant',d6:'Smart plans and tips',
+heroTitle:'Hero Management',heroDesc:'Add heroes and record their levels and stars. Data is saved on this device.',nameLabel:'Hero name',rarityLabel:'Rarity',levelLabel:'Level',starsLabel:'Stars',typeLabel:'Faction',addHeroBtn:'Save Hero',
+formationTitle:'Formations',formationText:'Build attack and defense formations, compare heroes and organize resources.',
+readerTitle:'Image Reader',readerText:'Image recognition for heroes and game data will be added in a later stage. For now, enter hero details manually.',
+updatesTitle:'Updates & Missions',updatesText:'Follow game updates, understand new missions and turn them into practical steps. Internet is required to fetch updates.',
+dataTitle:'My Data',dataText:'Hero data is stored locally on this device in this prototype.',exportBtn:'Export Backup',
+assistantTitle:'Strategy Assistant',assistantText:'Our goal is to build an assistant that analyzes your data, suggests formations and helps prioritize upgrades.'
+};
+Object.keys(words).forEach(id=>{let el=document.getElementById(id);if(el)el.textContent=words[id];});
+renderHeroes();
+}
 applyLanguage();
 </script>
 </body>
