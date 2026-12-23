@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -35,8 +36,8 @@ label{display:block;color:#cbd5e6;font-size:13px;margin-top:7px}
 .action{background:linear-gradient(120deg,#c99b45,#f0d48b);color:#17213b;border:0;border-radius:10px;padding:12px 18px;font-weight:bold;cursor:pointer;margin:5px 0}
 .secondary{background:#263b61;color:white;border:1px solid #637ba7;border-radius:9px;padding:10px;cursor:pointer;margin:3px}
 .danger{background:#542e3c;color:#fff;border:1px solid #a75c69;border-radius:9px;padding:9px;cursor:pointer;margin:3px}
-.hero,.squad,.task,.event{background:#0d1830;border:1px solid #405578;border-radius:10px;padding:12px;margin:9px 0}
-.hero strong,.squad strong,.task strong,.event strong{color:var(--gold)}
+.hero,.squad,.task,.event,.building{background:#0d1830;border:1px solid #405578;border-radius:10px;padding:12px;margin:9px 0}
+.hero strong,.squad strong,.task strong,.event strong,.building strong{color:var(--gold)}
 .muted{color:var(--muted);font-size:13px;line-height:1.7}
 .slot{background:#111e37;border:1px dashed #61769b;border-radius:9px;padding:10px;margin:7px 0}
 .status,.badge{display:inline-block;background:#263b61;border-radius:7px;padding:5px 8px;font-size:12px;margin:4px}
@@ -153,6 +154,7 @@ hr{border:0;border-top:1px solid #52668b55;margin:16px 0}
 <div class="grid">
 <div class="card" onclick="openPanel('heroes')"><div class="emoji">🦸</div><h3 data-t="heroes"></h3><p data-t="heroesDesc"></p></div>
 <div class="card" onclick="openPanel('formations')"><div class="emoji">⚔️</div><h3 data-t="formations"></h3><p data-t="formationsDesc"></p></div>
+<div class="card" onclick="openPanel('buildings')"><div class="emoji">🏰</div><h3 data-t="buildings"></h3><p data-t="buildingsDesc"></p></div>
 <div class="card" onclick="openPanel('performance')"><div class="emoji">📊</div><h3 data-t="performance"></h3><p data-t="performanceDesc"></p></div>
 <div class="card" onclick="openPanel('reader')"><div class="emoji">📷</div><h3 data-t="reader"></h3><p data-t="readerDesc"></p></div>
 <div class="card" onclick="openPanel('updates')"><div class="emoji">📜</div><h3 data-t="updates"></h3><p data-t="updatesDesc"></p></div>
@@ -183,6 +185,37 @@ hr{border:0;border-top:1px solid #52668b55;margin:16px 0}
 <h2>SMART SQUAD MANAGER</h2>
 <p class="muted" data-t="squadHelp"></p>
 <div id="squadArea"></div>
+</section>
+
+<section class="panel" id="buildings">
+<h2 data-t="buildingCenter"></h2>
+<p class="muted" data-t="buildingHelp"></p>
+<input type="hidden" id="buildingEditId">
+<label data-t="buildingName"></label>
+<input id="buildingName" placeholder="Main Building">
+<label data-t="currentLevel"></label>
+<input id="buildingCurrent" type="number" min="0" placeholder="1">
+<label data-t="targetLevel"></label>
+<input id="buildingTarget" type="number" min="1" placeholder="25">
+<label data-t="priority"></label>
+<select id="buildingPriority" class="fieldselect">
+<option value="high" data-t="high"></option>
+<option value="medium" data-t="medium" selected></option>
+<option value="low" data-t="low"></option>
+</select>
+<label data-t="buildingStatus"></label>
+<select id="buildingStatus" class="fieldselect">
+<option value="todo" data-t="todo"></option>
+<option value="doing" data-t="inProgress"></option>
+<option value="done" data-t="completed"></option>
+</select>
+<label data-t="notes"></label>
+<textarea id="buildingNotes"></textarea>
+<button class="action" onclick="addBuilding()" id="buildingSaveButton" data-t="saveBuilding"></button>
+<button class="secondary" onclick="clearBuildingForm()" data-t="clearForm"></button>
+<hr>
+<h3 data-t="buildingList"></h3>
+<div id="buildingList"></div>
 </section>
 
 <section class="panel" id="performance">
@@ -260,6 +293,13 @@ const words={
 ar:{
 subtitle:"مساعدك الذكي للألعاب الاستراتيجية",welcomeTitle:"مرحباً بك في عالمك الاستراتيجي",welcomeText:"منصة واحدة لتنظيم أبطالك وتشكيلاتك ومهامك في ألعابك المفضلة.",
 heroes:"الأبطال",heroesDesc:"إدارة وتطوير الأبطال",formations:"التشكيلات",formationsDesc:"إدارة الفرق والأبطال",
+buildings:"المباني",buildingsDesc:"إدارة مستويات المباني وتطويرها",buildingCenter:"مركز إدارة المباني",
+buildingHelp:"سجّل مبانيك ومستوياتها الحالية والمستهدفة، وحدد الأولوية وحالة التطوير. تُحفظ بياناتك على هذا الجهاز.",
+buildingName:"اسم المبنى",currentLevel:"المستوى الحالي",targetLevel:"المستوى المستهدف",priority:"الأولوية",
+high:"عالية",medium:"متوسطة",low:"منخفضة",buildingStatus:"حالة التطوير",saveBuilding:"حفظ المبنى",
+updateBuilding:"تحديث المبنى",clearForm:"إلغاء التعديل / تفريغ الحقول",buildingList:"قائمة المباني",
+noBuildings:"لم تضف أي مبانٍ بعد.",edit:"تعديل",buildingCreated:"إضافة مبنى",buildingUpdated:"تحديث مبنى",
+buildingDeleted:"حذف مبنى",buildingProgress:"التقدم",confirmBuildingDelete:"هل تريد حذف هذا المبنى؟",
 performance:"إنجازاتي اليومية والأسبوعية",performanceDesc:"متابعة أداء Sam وسجل الإنجازات",reader:"قارئ الصور",readerDesc:"إضافة معلومات من الصور",
 updates:"التحديثات والمهام",updatesDesc:"متابعة المهام والتحديثات",data:"بياناتي",dataDesc:"بياناتك المحفوظة",
 assistant:"المساعد الاستراتيجي",assistantDesc:"خطط ونصائح ذكية",manageHeroes:"إدارة الأبطال",
@@ -273,7 +313,7 @@ completed:"مهام مكتملة",inProgress:"قيد التنفيذ",blocked:"م
 newTask:"تسجيل مهمة جديدة",taskName:"اسم المهمة",performedBy:"من نفذ المهمة؟",me:"أنا",taskStatus:"حالة المهمة",
 todo:"لم تبدأ",notes:"ملاحظات",saveTask:"حفظ المهمة",history:"سجل الأحداث والإنجازات",daily:"يومي",weekly:"أسبوعي",
 readerHelp:"قراءة الصور واستخراج بيانات اللعبة ستضاف في مرحلة لاحقة.",updatesHelp:"متابعة التحديثات والمهام تحتاج إلى إضافة مصادر اتصال بالإنترنت.",
-dataHelp:"بيانات الأبطال والتشكيلات والإنجازات محفوظة محلياً على هذا الجهاز.",export:"تصدير نسخة احتياطية",
+dataHelp:"بيانات الأبطال والتشكيلات والإنجازات والمباني محفوظة محلياً على هذا الجهاز.",export:"تصدير نسخة احتياطية",
 assistantHelp:"سيحلل Sam بياناتك ويقترح خططاً استراتيجية عند تطوير محرك الذكاء.",
 inCastle:"في القلعة",inAttack:"في مهمة",mission:"المهمة",chooseMission:"اختر نوع المهمة",
 attack:"هجوم",defense:"دفاع",other:"مهمة أخرى",chooseHero:"اختر بطلاً",empty:"فارغة",slot:"الخانة",
@@ -290,6 +330,13 @@ dailyBreakdown:"تفصيل الإنجازات حسب اليوم",noEventsDay:"ل
 en:{
 subtitle:"Your smart strategy gaming assistant",welcomeTitle:"Welcome to your strategy world",welcomeText:"One platform to organize heroes, squads and tasks across your favorite games.",
 heroes:"Heroes",heroesDesc:"Manage and upgrade heroes",formations:"Formations",formationsDesc:"Manage squads and heroes",
+buildings:"Buildings",buildingsDesc:"Manage building levels and upgrades",buildingCenter:"Building Management Center",
+buildingHelp:"Record buildings, current and target levels, priority and upgrade status. Data is saved on this device.",
+buildingName:"Building name",currentLevel:"Current level",targetLevel:"Target level",priority:"Priority",
+high:"High",medium:"Medium",low:"Low",buildingStatus:"Upgrade status",saveBuilding:"Save building",
+updateBuilding:"Update building",clearForm:"Cancel edit / Clear fields",buildingList:"Building list",
+noBuildings:"No buildings added yet.",edit:"Edit",buildingCreated:"Building added",buildingUpdated:"Building updated",
+buildingDeleted:"Building deleted",buildingProgress:"Progress",confirmBuildingDelete:"Delete this building?",
 performance:"Daily & Weekly Achievements",performanceDesc:"Sam performance and achievement log",reader:"Image Reader",readerDesc:"Add information from images",
 updates:"Updates & Tasks",updatesDesc:"Track tasks and updates",data:"My Data",dataDesc:"Your saved data",
 assistant:"Strategy Assistant",assistantDesc:"Plans and smart advice",manageHeroes:"Hero Management",
@@ -303,7 +350,7 @@ completed:"Completed",inProgress:"In progress",blocked:"Blocked",total:"Total ta
 newTask:"Add new task",taskName:"Task name",performedBy:"Performed by",me:"Me",taskStatus:"Task status",
 todo:"Not started",notes:"Notes",saveTask:"Save task",history:"Event & achievement log",daily:"Daily",weekly:"Weekly",
 readerHelp:"Image reading and game data extraction will be added in a later phase.",updatesHelp:"Tracking updates requires online data sources.",
-dataHelp:"Heroes, squads and achievement data are saved locally on this device.",export:"Export backup",
+dataHelp:"Heroes, squads, achievements and buildings are saved locally on this device.",export:"Export backup",
 assistantHelp:"Sam will analyze your data and suggest strategies as the intelligence engine develops.",
 inCastle:"In castle",inAttack:"On mission",mission:"Mission",chooseMission:"Choose mission",
 attack:"Attack",defense:"Defense",other:"Other",chooseHero:"Choose hero",empty:"Empty",slot:"Slot",
@@ -320,6 +367,13 @@ dailyBreakdown:"Daily achievement breakdown",noEventsDay:"No events on this day"
 tr:{
 subtitle:"Strateji oyunları için akıllı yardımcınız",welcomeTitle:"Strateji dünyanıza hoş geldiniz",welcomeText:"Kahramanlarınızı, takımlarınızı ve görevlerinizi tek platformda yönetin.",
 heroes:"Kahramanlar",heroesDesc:"Kahramanları yönetin",formations:"Takımlar",formationsDesc:"Takımları yönetin",
+buildings:"Binalar",buildingsDesc:"Bina seviyelerini ve geliştirmeleri yönetin",buildingCenter:"Bina Yönetim Merkezi",
+buildingHelp:"Binaları, mevcut ve hedef seviyeleri, öncelik ve geliştirme durumuyla kaydedin. Veriler bu cihazda saklanır.",
+buildingName:"Bina adı",currentLevel:"Mevcut seviye",targetLevel:"Hedef seviye",priority:"Öncelik",
+high:"Yüksek",medium:"Orta",low:"Düşük",buildingStatus:"Geliştirme durumu",saveBuilding:"Binayı kaydet",
+updateBuilding:"Binayı güncelle",clearForm:"Düzenlemeyi iptal et / Alanları temizle",buildingList:"Bina listesi",
+noBuildings:"Henüz bina eklenmedi.",edit:"Düzenle",buildingCreated:"Bina eklendi",buildingUpdated:"Bina güncellendi",
+buildingDeleted:"Bina silindi",buildingProgress:"İlerleme",confirmBuildingDelete:"Bu bina silinsin mi?",
 performance:"Günlük ve Haftalık Başarılar",performanceDesc:"Sam performansı ve başarı kaydı",reader:"Görsel Okuyucu",readerDesc:"Görsellerden bilgi ekle",
 updates:"Güncellemeler ve Görevler",updatesDesc:"Görevleri takip et",data:"Verilerim",dataDesc:"Kaydedilen veriler",
 assistant:"Strateji Asistanı",assistantDesc:"Planlar ve öneriler",manageHeroes:"Kahraman Yönetimi",
@@ -333,7 +387,7 @@ completed:"Tamamlandı",inProgress:"Devam ediyor",blocked:"Engellendi",total:"To
 newTask:"Yeni görev ekle",taskName:"Görev adı",performedBy:"Kim yaptı?",me:"Ben",taskStatus:"Görev durumu",
 todo:"Başlamadı",notes:"Notlar",saveTask:"Görevi kaydet",history:"Etkinlik ve başarı kaydı",daily:"Günlük",weekly:"Haftalık",
 readerHelp:"Görsel okuma daha sonraki bir aşamada eklenecek.",updatesHelp:"Güncellemeleri takip etmek için çevrimiçi kaynaklar gerekir.",
-dataHelp:"Kahramanlar, takımlar ve başarılar bu cihazda saklanır.",export:"Yedek dışa aktar",
+dataHelp:"Kahramanlar, takımlar, başarılar ve binalar bu cihazda saklanır.",export:"Yedek dışa aktar",
 assistantHelp:"Sam, yapay zekâ motoru geliştikçe verilerinizi analiz edip öneriler sunacak.",
 inCastle:"Kalede",inAttack:"Görevde",mission:"Görev",chooseMission:"Görev seç",
 attack:"Saldırı",defense:"Savunma",other:"Diğer",chooseHero:"Kahraman seç",empty:"Boş",slot:"Yuva",
@@ -362,6 +416,7 @@ function squadsKey(game=currentGame){return keyFor('samSquads',game)}
 function tasksKey(game=currentGame){return keyFor('samTasks',game)}
 function eventsKey(game=currentGame){return keyFor('samEvents',game)}
 function workKey(game=currentGame){return keyFor('samWorkStatus',game)}
+function buildingsKey(game=currentGame){return keyFor('samBuildings',game)}
 function makeId(){return 'id'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 function localDate(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function weekStart(d=new Date()){let x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return localDate(x)}
@@ -392,6 +447,8 @@ let tasks=readArray(tasksKey());
 function saveTasks(){localStorage.setItem(tasksKey(),JSON.stringify(tasks))}
 let events=readArray(eventsKey());
 function saveEvents(){localStorage.setItem(eventsKey(),JSON.stringify(events))}
+let buildings=readArray(buildingsKey());
+function saveBuildings(){localStorage.setItem(buildingsKey(),JSON.stringify(buildings))}
 
 function logEvent(type,details={}){
 let now=new Date();
@@ -407,7 +464,6 @@ events.push({id:makeId(),type:'taskCreated',actor:t.source||'User',date:t.create
 });
 saveEvents();
 }
-migrateEvents();
 
 function getWorkStatus(){return localStorage.getItem(workKey())||'idle'}
 function saveWorkStatus(){
@@ -438,21 +494,25 @@ document.querySelectorAll('#heroType option').forEach((o,i)=>o.textContent=lang=
 document.querySelectorAll('#taskStatus option').forEach((o,i)=>o.textContent=tr(['todo','inProgress','completed','blocked'][i]));
 document.querySelector('#taskSource option[value="User"]').textContent=tr('me');
 document.querySelectorAll('#workStatus option').forEach((o,i)=>o.textContent=tr(['idle','active','paused','attention'][i]));
+document.querySelectorAll('#buildingPriority option').forEach((o,i)=>o.textContent=tr(['high','medium','low'][i]));
+document.querySelectorAll('#buildingStatus option').forEach((o,i)=>o.textContent=tr(['todo','inProgress','completed'][i]));
 }
 function openPanel(id){
 document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
 document.getElementById(id).classList.add('active');
 if(id==='formations')renderSquads();
 if(id==='performance')renderPerformance();
+if(id==='buildings')renderBuildings();
 document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
 }
 function saveGame(){
 currentGame=document.getElementById('gameSelect').value;
 localStorage.setItem('samGame',currentGame);
-heroes=loadHeroes();squads=loadSquads();tasks=readArray(tasksKey());events=readArray(eventsKey());migrateEvents();
+heroes=loadHeroes();squads=loadSquads();tasks=readArray(tasksKey());events=readArray(eventsKey());buildings=readArray(buildingsKey());migrateEvents();
+clearBuildingForm();
 renderAll();
 }
-function renderAll(){renderHeroes();renderSquads();renderPerformance()}
+function renderAll(){renderHeroes();renderSquads();renderPerformance();renderBuildings()}
 document.getElementById('gameSelect').value=currentGame;
 document.getElementById('language').value=lang;
 
@@ -510,7 +570,7 @@ let title=document.createElement('strong');title.textContent=squadName(index);
 let status=document.createElement('span');status.className='status';status.textContent=s.status==='attack'?'⚔️ '+tr('inAttack'):'🏰 '+tr('inCastle');
 box.append(title,status);
 let mission=document.createElement('select');mission.className='fieldselect';
-mission.innerHTML='<option value="">'+tr('chooseMission')+'</option><option value="Attack">'+tr('attack')+'</option><option value="Defense">'+tr('defense')+'</option><option value="Other">'+tr('other')+'</option>';
+[['',tr('chooseMission')],['Attack',tr('attack')],['Defense',tr('defense')],['Other',tr('other')]].forEach(item=>{let o=document.createElement('option');o.value=item[0];o.textContent=item[1];mission.append(o)});
 mission.value=s.mission||'';mission.disabled=s.status==='attack';
 mission.onchange=()=>{s.mission=mission.value;saveSquads()};
 let missionLabel=document.createElement('label');missionLabel.textContent=tr('mission');box.append(missionLabel,mission);
@@ -545,6 +605,94 @@ controls.append(action);box.append(controls);area.append(box);
 let locked=document.createElement('div');locked.className='squad';locked.style.opacity='.65';
 locked.textContent='🔒 '+(lang==='ar'?'الفريق الرابع - يتطلب شراء داخل اللعبة':lang==='tr'?'4. takım - oyun içi satın alma gerekir':'Squad 4 - requires in-game purchase');
 area.append(locked);
+}
+
+/* BUILDING MANAGEMENT */
+function clearBuildingForm(){
+document.getElementById('buildingEditId').value='';
+document.getElementById('buildingName').value='';
+document.getElementById('buildingCurrent').value='';
+document.getElementById('buildingTarget').value='';
+document.getElementById('buildingPriority').value='medium';
+document.getElementById('buildingStatus').value='todo';
+document.getElementById('buildingNotes').value='';
+document.getElementById('buildingSaveButton').textContent=tr('saveBuilding');
+}
+function addBuilding(){
+let name=document.getElementById('buildingName').value.trim();
+let current=document.getElementById('buildingCurrent').value;
+let target=document.getElementById('buildingTarget').value;
+if(!name){alert(tr('buildingName'));return}
+if(current===''||target===''){alert(tr('currentLevel')+' / '+tr('targetLevel'));return}
+if(Number(current)<0||Number(target)<1){alert(tr('currentLevel'));return}
+let editId=document.getElementById('buildingEditId').value;
+let data={
+name,
+currentLevel:Number(current),
+targetLevel:Number(target),
+priority:document.getElementById('buildingPriority').value,
+status:document.getElementById('buildingStatus').value,
+notes:document.getElementById('buildingNotes').value.trim()
+};
+if(editId){
+let item=buildings.find(b=>b.id===editId);
+if(!item)return;
+Object.assign(item,data);
+logEvent('buildingUpdated',{actor:'User',name});
+}else{
+buildings.push({id:makeId(),...data,createdAt:Date.now()});
+logEvent('buildingCreated',{actor:'User',name});
+}
+saveBuildings();
+clearBuildingForm();
+renderBuildings();
+renderPerformance();
+}
+function editBuilding(id){
+let b=buildings.find(x=>x.id===id);if(!b)return;
+document.getElementById('buildingEditId').value=b.id;
+document.getElementById('buildingName').value=b.name;
+document.getElementById('buildingCurrent').value=b.currentLevel;
+document.getElementById('buildingTarget').value=b.targetLevel;
+document.getElementById('buildingPriority').value=b.priority||'medium';
+document.getElementById('buildingStatus').value=b.status||'todo';
+document.getElementById('buildingNotes').value=b.notes||'';
+document.getElementById('buildingSaveButton').textContent=tr('updateBuilding');
+document.getElementById('buildingName').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function deleteBuilding(id){
+let b=buildings.find(x=>x.id===id);if(!b)return;
+if(!confirm(tr('confirmBuildingDelete')))return;
+buildings=buildings.filter(x=>x.id!==id);
+saveBuildings();
+logEvent('buildingDeleted',{actor:'User',name:b.name});
+renderBuildings();
+renderPerformance();
+}
+function renderBuildings(){
+let area=document.getElementById('buildingList');if(!area)return;
+area.textContent='';
+if(!buildings.length){area.textContent=tr('noBuildings');return}
+buildings.forEach(b=>{
+let box=document.createElement('div');box.className='building';
+let title=document.createElement('strong');title.textContent=b.name;
+let levels=document.createElement('p');levels.className='muted';
+levels.textContent=tr('currentLevel')+': '+b.currentLevel+' · '+tr('targetLevel')+': '+b.targetLevel;
+let priority=document.createElement('span');priority.className='badge '+(b.priority==='high'?'bad':b.priority==='low'?'good':'warn');
+priority.textContent=tr(b.priority||'medium');
+let status=document.createElement('span');status.className='badge '+(b.status==='done'?'good':b.status==='doing'?'warn':'');
+status.textContent=tr(b.status==='done'?'completed':b.status==='doing'?'inProgress':'todo');
+let percent=b.targetLevel>0?Math.min(100,Math.round(b.currentLevel/b.targetLevel*100)):0;
+let progressText=document.createElement('p');progressText.className='muted';
+progressText.textContent=tr('buildingProgress')+': '+percent+'%';
+let bar=document.createElement('div');bar.className='progress';
+let fill=document.createElement('div');fill.style.width=percent+'%';bar.append(fill);
+box.append(title,levels,priority,status,progressText,bar);
+if(b.notes){let note=document.createElement('p');note.className='muted';note.textContent=tr('notes')+': '+b.notes;box.append(note)}
+let edit=document.createElement('button');edit.className='secondary';edit.textContent=tr('edit');edit.onclick=()=>editBuilding(b.id);
+let del=document.createElement('button');del.className='danger';del.textContent=tr('delete');del.onclick=()=>deleteBuilding(b.id);
+box.append(edit,del);area.append(box);
+});
 }
 
 function addTask(){
@@ -587,6 +735,9 @@ if(e.type==='taskChanged')return tr('changed');
 if(e.type==='workChanged')return tr('workChanged');
 if(e.type==='squadSent')return tr('squadSent');
 if(e.type==='squadReturned')return tr('squadReturned');
+if(e.type==='buildingCreated')return tr('buildingCreated');
+if(e.type==='buildingUpdated')return tr('buildingUpdated');
+if(e.type==='buildingDeleted')return tr('buildingDeleted');
 return e.type;
 }
 function makeEventCard(e){
@@ -629,7 +780,7 @@ area.append(group);
 });
 }
 function exportData(){
-let backup={app:'Sam Game Agent',version:3,game:currentGame,language:lang,exportedAt:new Date().toISOString(),heroes,squads,tasks,events,workStatus:getWorkStatus()};
+let backup={app:'Sam Game Agent',version:4,game:currentGame,language:lang,exportedAt:new Date().toISOString(),heroes,squads,tasks,events,buildings,workStatus:getWorkStatus()};
 let blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
 let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='Sam-Backup-'+currentGame.replace(/\s/g,'-')+'.json';a.click();URL.revokeObjectURL(url);
 }
