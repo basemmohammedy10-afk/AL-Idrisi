@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101b35">
 <title>彡Sam彡 Game Agent</title>
+
 <style>
 :root{--bg:#0b1224;--panel:#151f38;--gold:#e8bd62;--blue:#315baf;--text:#f5f2e9;--muted:#aab5ca}
 *{box-sizing:border-box}
@@ -42,6 +43,7 @@ hr{border:0;border-top:1px solid #52668b55;margin:16px 0}
 @media(max-width:420px){.logo{font-size:23px}.grid{gap:9px}.card{padding:14px 8px}}
 </style>
 </head>
+
 <body>
 <header>
 <div class="crown">♛</div>
@@ -51,6 +53,7 @@ hr{border:0;border-top:1px solid #52668b55;margin:16px 0}
 
 <div class="topbar">
 <button class="smallbtn" onclick="toggleLanguage()" id="langBtn">English</button>
+
 <select id="gameSelect" onchange="saveGame()">
 <option value="Wolf War">Wolf War</option>
 <option value="Game 2">Game 2</option>
@@ -59,6 +62,7 @@ hr{border:0;border-top:1px solid #52668b55;margin:16px 0}
 </div>
 
 <main class="container">
+
 <section class="welcome">
 <h2 id="welcomeTitle">مرحباً بك في عالمك الاستراتيجي</h2>
 <p id="welcomeText">منصة واحدة لتنظيم أبطالك، تطوير تشكيلاتك، متابعة التحديثات، وتحسين خططك في ألعابك المفضلة.</p>
@@ -76,16 +80,31 @@ hr{border:0;border-top:1px solid #52668b55;margin:16px 0}
 <section class="panel" id="heroes">
 <h2 id="heroTitle">إدارة الأبطال</h2>
 <p class="muted" id="heroDesc">أضف أبطالك وسجّل مستوياتهم ونجومهم. تُحفظ البيانات على هذا الجهاز.</p>
+
 <label id="nameLabel">اسم البطل</label>
 <input id="heroName" placeholder="مثال: Brander">
+
 <label id="rarityLabel">الندرة</label>
-<select id="heroRarity" class="fieldselect"><option>أسطوري</option><option>ملحمي</option><option>نادر</option></select>
+<select id="heroRarity" class="fieldselect">
+<option value="أسطوري">أسطوري</option>
+<option value="ملحمي">ملحمي</option>
+<option value="نادر">نادر</option>
+</select>
+
 <label id="levelLabel">المستوى</label>
-<input id="heroLevel" type="number" min="1" max="200" placeholder="100">
+<input id="heroLevel" type="number" min="1" placeholder="100">
+
 <label id="starsLabel">النجوم</label>
 <input id="heroStars" type="number" min="0" max="10" step="0.5" placeholder="3">
+
 <label id="typeLabel">الفئة</label>
-<select id="heroType" class="fieldselect"><option>شمسي</option><option>قمري</option><option>نجمي</option><option>غير محدد</option></select>
+<select id="heroType" class="fieldselect">
+<option value="شمسي">شمسي</option>
+<option value="قمري">قمري</option>
+<option value="نجمي">نجمي</option>
+<option value="غير محدد">غير محدد</option>
+</select>
+
 <button class="action" onclick="addHero()" id="addHeroBtn">حفظ البطل</button>
 <div id="heroList"></div>
 </section>
@@ -115,87 +134,274 @@ hr{border:0;border-top:1px solid #52668b55;margin:16px 0}
 <h2 id="assistantTitle">المساعد الاستراتيجي</h2>
 <p class="muted" id="assistantText">هدفنا بناء مساعد يحلل بياناتك، يقترح أفضل التشكيلات، ويساعدك على ترتيب أولويات التطوير في ألعابك.</p>
 </section>
+
 </main>
 
-<footer>彡Sam彡 Game Agent · Your Smart Strategy Gaming Assistant<br>♛ Built for strategy players ♛</footer>
+<footer>
+彡Sam彡 Game Agent · Your Smart Strategy Gaming Assistant
+<br>♛ Built for strategy players ♛
+</footer>
 
 <script>
+// اللغة واللعبة الحالية
 let lang=localStorage.getItem('samLang')||'ar';
-let heroes=JSON.parse(localStorage.getItem('samHeroes')||'[]');
+let currentGame=localStorage.getItem('samGame')||'Wolf War';
 
+// إنشاء مفتاح مستقل لكل لعبة
+function heroesKey(game=currentGame){
+return 'samHeroes_'+encodeURIComponent(game);
+}
+
+// قراءة أبطال اللعبة الحالية
+function loadHeroes(game=currentGame){
+let saved=localStorage.getItem(heroesKey(game));
+
+if(saved!==null){
+try{return JSON.parse(saved)||[];}
+catch(error){return [];}
+}
+
+// نقل البيانات القديمة تلقائياً إلى Wolf War
+if(game==='Wolf War'){
+let old=localStorage.getItem('samHeroes');
+
+if(old!==null){
+try{
+let oldHeroes=JSON.parse(old)||[];
+localStorage.setItem(heroesKey(game),JSON.stringify(oldHeroes));
+return oldHeroes;
+}catch(error){
+return [];
+}
+}
+}
+
+return [];
+}
+
+// بيانات اللعبة الحالية
+let heroes=loadHeroes(currentGame);
+
+// حفظ أبطال اللعبة الحالية
+function saveHeroes(){
+localStorage.setItem(heroesKey(currentGame),JSON.stringify(heroes));
+}
+
+// فتح الأقسام
 function openPanel(id){
 document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
 document.getElementById(id).classList.add('active');
 document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
 }
-function saveGame(){
-localStorage.setItem('samGame',document.getElementById('gameSelect').value);
-}
-document.getElementById('gameSelect').value=localStorage.getItem('samGame')||'Wolf War';
 
+// تغيير اللعبة وتحميل بياناتها
+function saveGame(){
+currentGame=document.getElementById('gameSelect').value;
+localStorage.setItem('samGame',currentGame);
+heroes=loadHeroes(currentGame);
+renderHeroes();
+}
+
+// اختيار اللعبة المحفوظة عند فتح التطبيق
+document.getElementById('gameSelect').value=currentGame;
+
+// إضافة بطل
 function addHero(){
 let name=document.getElementById('heroName').value.trim();
 let level=document.getElementById('heroLevel').value;
 let stars=document.getElementById('heroStars').value;
-if(!name){alert(lang==='ar'?'اكتب اسم البطل أولاً':'Enter the hero name first');return;}
-heroes.push({name,rarity:document.getElementById('heroRarity').value,level:level||'—',stars:stars||'—',type:document.getElementById('heroType').value});
-localStorage.setItem('samHeroes',JSON.stringify(heroes));
+
+if(!name){
+alert(lang==='ar'?'اكتب اسم البطل أولاً':'Enter the hero name first');
+return;
+}
+
+heroes.push({
+name:name,
+rarity:document.getElementById('heroRarity').value,
+level:level||'—',
+stars:stars||'—',
+type:document.getElementById('heroType').value
+});
+
+saveHeroes();
+
 document.getElementById('heroName').value='';
 document.getElementById('heroLevel').value='';
 document.getElementById('heroStars').value='';
+
 renderHeroes();
 }
+
+// عرض الأبطال
 function renderHeroes(){
 let list=document.getElementById('heroList');
 list.innerHTML='';
-if(!heroes.length){list.innerHTML='<p class="muted">'+(lang==='ar'?'لم تتم إضافة أبطال بعد.':'No heroes added yet.')+'</p>';return;}
+
+if(!heroes.length){
+list.innerHTML='<p class="muted">'+
+(lang==='ar'?'لم تتم إضافة أبطال بعد.':'No heroes added yet.')+
+'</p>';
+return;
+}
+
 heroes.forEach((h,i)=>{
 let div=document.createElement('div');
 div.className='hero';
-let title=document.createElement('strong');title.textContent=h.name;
-let details=document.createElement('p');details.className='muted';
-details.textContent=h.rarity+' · '+h.type+' · '+(lang==='ar'?'المستوى: ':'Level: ')+h.level+' · '+(lang==='ar'?'النجوم: ':'Stars: ')+h.stars;
-let del=document.createElement('button');del.className='secondary';del.textContent=lang==='ar'?'حذف':'Delete';
-del.onclick=()=>{heroes.splice(i,1);localStorage.setItem('samHeroes',JSON.stringify(heroes));renderHeroes();};
-div.append(title,details,del);list.appendChild(div);
+
+let title=document.createElement('strong');
+title.textContent=h.name;
+
+let details=document.createElement('p');
+details.className='muted';
+details.textContent=
+h.rarity+' · '+h.type+' · '+
+(lang==='ar'?'المستوى: ':'Level: ')+h.level+
+' · '+(lang==='ar'?'النجوم: ':'Stars: ')+h.stars;
+
+let del=document.createElement('button');
+del.className='secondary';
+del.textContent=lang==='ar'?'حذف':'Delete';
+
+del.onclick=()=>{
+heroes.splice(i,1);
+saveHeroes();
+renderHeroes();
+};
+
+div.append(title,details,del);
+list.appendChild(div);
 });
 }
+
+// تصدير نسخة احتياطية للعبة الحالية
 function exportData(){
-let blob=new Blob([JSON.stringify({heroes,game:localStorage.getItem('samGame')||'Wolf War'},null,2)],{type:'application/json'});
-let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Sam-Game-Agent-Backup.json';a.click();URL.revokeObjectURL(a.href);
+let backup={
+app:'Sam Game Agent',
+game:currentGame,
+heroes:heroes,
+exportDate:new Date().toISOString()
+};
+
+let blob=new Blob(
+[JSON.stringify(backup,null,2)],
+{type:'application/json'}
+);
+
+let a=document.createElement('a');
+let url=URL.createObjectURL(blob);
+
+a.href=url;
+a.download='Sam-Backup-'+currentGame.replace(/\s+/g,'-')+'.json';
+a.click();
+
+setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
+
+// تبديل اللغة
 function toggleLanguage(){
 lang=lang==='ar'?'en':'ar';
 localStorage.setItem('samLang',lang);
 applyLanguage();
 }
+
+// تطبيق اللغة
 function applyLanguage(){
 let ar=lang==='ar';
+
 document.documentElement.lang=lang;
 document.documentElement.dir=ar?'rtl':'ltr';
-document.getElementById('langBtn').textContent=ar?'English':'العربية';
+
+document.getElementById('langBtn').textContent=
+ar?'English':'العربية';
+
 let words=ar?{
-subtitle:'مساعدك الذكي للألعاب الاستراتيجية',welcomeTitle:'مرحباً بك في عالمك الاستراتيجي',welcomeText:'منصة واحدة لتنظيم أبطالك، تطوير تشكيلاتك، متابعة التحديثات، وتحسين خططك في ألعابك المفضلة.',
-c1:'الأبطال',d1:'إدارة وتطوير الأبطال',c2:'التشكيلات',d2:'الهجوم والدفاع',c3:'قارئ الصور',d3:'إضافة معلومات من الصور',c4:'التحديثات والمهام',d4:'فهم التحديثات وتنظيم المهام',c5:'بياناتي',d5:'بياناتك المحفوظة',c6:'المساعد الاستراتيجي',d6:'خطط ونصائح ذكية',
-heroTitle:'إدارة الأبطال',heroDesc:'أضف أبطالك وسجّل مستوياتهم ونجومهم. تُحفظ البيانات على هذا الجهاز.',nameLabel:'اسم البطل',rarityLabel:'الندرة',levelLabel:'المستوى',starsLabel:'النجوم',typeLabel:'الفئة',addHeroBtn:'حفظ البطل',
-formationTitle:'التشكيلات',formationText:'هنا سنبني نظام تشكيلات الهجوم والدفاع، ونقارن الأبطال ونوزع الموارد بطريقة أفضل.',
-readerTitle:'قارئ الصور',readerText:'ستتم إضافة إمكانية قراءة صور الأبطال وبيانات اللعبة في مرحلة لاحقة. حالياً يمكنك إدخال بيانات الأبطال يدوياً من قسم الأبطال.',
-updatesTitle:'التحديثات والمهام',updatesText:'سيكون هذا القسم مخصصاً لمتابعة تحديثات الألعاب وشرح المهام الجديدة وتحويلها إلى خطوات عملية. يحتاج جلب التحديثات إلى اتصال بالإنترنت.',
-dataTitle:'بياناتي',dataText:'بيانات الأبطال محفوظة محلياً على هذا الجهاز في هذه النسخة التجريبية.',exportBtn:'تصدير نسخة احتياطية',
-assistantTitle:'المساعد الاستراتيجي',assistantText:'هدفنا بناء مساعد يحلل بياناتك، يقترح أفضل التشكيلات، ويساعدك على ترتيب أولويات التطوير في ألعابك.'
+
+subtitle:'مساعدك الذكي للألعاب الاستراتيجية',
+welcomeTitle:'مرحباً بك في عالمك الاستراتيجي',
+welcomeText:'منصة واحدة لتنظيم أبطالك، تطوير تشكيلاتك، متابعة التحديثات، وتحسين خططك في ألعابك المفضلة.',
+
+c1:'الأبطال',d1:'إدارة وتطوير الأبطال',
+c2:'التشكيلات',d2:'الهجوم والدفاع',
+c3:'قارئ الصور',d3:'إضافة معلومات من الصور',
+c4:'التحديثات والمهام',d4:'فهم التحديثات وتنظيم المهام',
+c5:'بياناتي',d5:'بياناتك المحفوظة',
+c6:'المساعد الاستراتيجي',d6:'خطط ونصائح ذكية',
+
+heroTitle:'إدارة الأبطال',
+heroDesc:'أضف أبطالك وسجّل مستوياتهم ونجومهم. تُحفظ البيانات على هذا الجهاز.',
+nameLabel:'اسم البطل',
+rarityLabel:'الندرة',
+levelLabel:'المستوى',
+starsLabel:'النجوم',
+typeLabel:'الفئة',
+addHeroBtn:'حفظ البطل',
+
+formationTitle:'التشكيلات',
+formationText:'هنا سنبني نظام تشكيلات الهجوم والدفاع، ونقارن الأبطال ونوزع الموارد بطريقة أفضل.',
+
+readerTitle:'قارئ الصور',
+readerText:'ستتم إضافة إمكانية قراءة صور الأبطال وبيانات اللعبة في مرحلة لاحقة. حالياً يمكنك إدخال بيانات الأبطال يدوياً من قسم الأبطال.',
+
+updatesTitle:'التحديثات والمهام',
+updatesText:'سيكون هذا القسم مخصصاً لمتابعة تحديثات الألعاب وشرح المهام الجديدة وتحويلها إلى خطوات عملية. يحتاج جلب التحديثات إلى اتصال بالإنترنت.',
+
+dataTitle:'بياناتي',
+dataText:'بيانات الأبطال محفوظة محلياً على هذا الجهاز في هذه النسخة التجريبية.',
+exportBtn:'تصدير نسخة احتياطية',
+
+assistantTitle:'المساعد الاستراتيجي',
+assistantText:'هدفنا بناء مساعد يحلل بياناتك، يقترح أفضل التشكيلات، ويساعدك على ترتيب أولويات التطوير في ألعابك.'
+
 }:{
-subtitle:'Your Smart Strategy Gaming Assistant',welcomeTitle:'Welcome to Your Strategy World',welcomeText:'One platform to organize heroes, build formations, follow updates and improve your plans across your favorite games.',
-c1:'Heroes',d1:'Manage and upgrade heroes',c2:'Formations',d2:'Attack and defense',c3:'Image Reader',d3:'Add information from images',c4:'Updates & Missions',d4:'Understand updates and organize tasks',c5:'My Data',d5:'Your saved data',c6:'Strategy Assistant',d6:'Smart plans and tips',
-heroTitle:'Hero Management',heroDesc:'Add heroes and record their levels and stars. Data is saved on this device.',nameLabel:'Hero name',rarityLabel:'Rarity',levelLabel:'Level',starsLabel:'Stars',typeLabel:'Faction',addHeroBtn:'Save Hero',
-formationTitle:'Formations',formationText:'Build attack and defense formations, compare heroes and organize resources.',
-readerTitle:'Image Reader',readerText:'Image recognition for heroes and game data will be added in a later stage. For now, enter hero details manually.',
-updatesTitle:'Updates & Missions',updatesText:'Follow game updates, understand new missions and turn them into practical steps. Internet is required to fetch updates.',
-dataTitle:'My Data',dataText:'Hero data is stored locally on this device in this prototype.',exportBtn:'Export Backup',
-assistantTitle:'Strategy Assistant',assistantText:'Our goal is to build an assistant that analyzes your data, suggests formations and helps prioritize upgrades.'
+
+subtitle:'Your Smart Strategy Gaming Assistant',
+welcomeTitle:'Welcome to Your Strategy World',
+welcomeText:'One platform to organize heroes, build formations, follow updates and improve your plans across your favorite games.',
+
+c1:'Heroes',d1:'Manage and upgrade heroes',
+c2:'Formations',d2:'Attack and defense',
+c3:'Image Reader',d3:'Add information from images',
+c4:'Updates & Missions',d4:'Understand updates and organize tasks',
+c5:'My Data',d5:'Your saved data',
+c6:'Strategy Assistant',d6:'Smart plans and tips',
+
+heroTitle:'Hero Management',
+heroDesc:'Add heroes and record their levels and stars. Data is saved on this device.',
+nameLabel:'Hero name',
+rarityLabel:'Rarity',
+levelLabel:'Level',
+starsLabel:'Stars',
+typeLabel:'Faction',
+addHeroBtn:'Save Hero',
+
+formationTitle:'Formations',
+formationText:'Build attack and defense formations, compare heroes and organize resources.',
+
+readerTitle:'Image Reader',
+readerText:'Image recognition for heroes and game data will be added in a later stage. For now, enter hero details manually.',
+
+updatesTitle:'Updates & Missions',
+updatesText:'Follow game updates, understand new missions and turn them into practical steps. Internet is required to fetch updates.',
+
+dataTitle:'My Data',
+dataText:'Hero data is stored locally on this device in this prototype.',
+exportBtn:'Export Backup',
+
+assistantTitle:'Strategy Assistant',
+assistantText:'Our goal is to build an assistant that analyzes your data, suggests formations and helps prioritize upgrades.'
+
 };
-Object.keys(words).forEach(id=>{let el=document.getElementById(id);if(el)el.textContent=words[id];});
+
+Object.keys(words).forEach(id=>{
+let el=document.getElementById(id);
+if(el)el.textContent=words[id];
+});
+
 renderHeroes();
 }
+
+// تشغيل التطبيق
 applyLanguage();
 </script>
 </body>
