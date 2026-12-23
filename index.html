@@ -3,80 +3,81 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101b35">
 <title>彡Sam彡 Game Agent</title>
 <style>
 :root{--bg:#0b1224;--panel:#151f38;--gold:#e8bd62;--blue:#315baf;--text:#f5f2e9;--muted:#aab5ca}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(circle at top,#1b3158,#0b1224 55%);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
-header{text-align:center;padding:28px 15px 20px;border-bottom:1px solid #b58a3c55}
+header{text-align:center;padding:25px 12px;border-bottom:1px solid #b58a3c55}
 .crown{font-size:38px;color:var(--gold)}
-.logo{font-size:27px;font-weight:bold;color:var(--gold);letter-spacing:1px}
-.subtitle{color:var(--muted);font-size:13px;margin-top:9px}
-.topbar{display:flex;justify-content:center;gap:10px;padding:15px;flex-wrap:wrap}
+.logo{font-size:27px;font-weight:bold;color:var(--gold)}
+.subtitle{color:var(--muted);font-size:13px;margin-top:8px}
+.topbar{display:flex;justify-content:center;gap:10px;padding:14px;flex-wrap:wrap}
 select,button,input,textarea{font:inherit}
 select,.smallbtn{background:#1b2b4c;color:white;border:1px solid #52668b;border-radius:10px;padding:10px}
-.container{max-width:850px;margin:auto;padding:12px}
+.container{max-width:900px;margin:auto;padding:12px}
 .welcome{background:linear-gradient(120deg,#1d3766,#17213b);border:1px solid #bd984e66;border-radius:17px;padding:20px;margin:10px 0 18px}
 .welcome h2{color:var(--gold);margin:0 0 9px}
 .welcome p{color:#d1d9e8;line-height:1.7;margin:0}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.card{background:linear-gradient(145deg,#192746,#121b30);border:1px solid #52668b66;border-radius:15px;padding:18px 12px;text-align:center;cursor:pointer;min-height:112px}
+.card{background:linear-gradient(145deg,#192746,#121b30);border:1px solid #52668b66;border-radius:15px;padding:17px 10px;text-align:center;cursor:pointer;min-height:110px}
 .card:active{transform:scale(.98)}
-.card .emoji{font-size:27px}
+.emoji{font-size:27px}
 .card h3{font-size:15px;margin:9px 0 5px;color:var(--gold)}
 .card p{font-size:12px;color:var(--muted);margin:0}
-.panel{display:none;background:#151f38;border:1px solid #bd984e77;border-radius:16px;padding:18px;margin-top:18px}
+.panel{display:none;background:#151f38;border:1px solid #bd984e77;border-radius:16px;padding:17px;margin-top:18px}
 .panel.active{display:block}
-.panel h2{color:var(--gold);font-size:19px}
+.panel h2,.panel h3{color:var(--gold)}
 input,.fieldselect,textarea{width:100%;padding:12px;margin:6px 0 12px;background:#0c162b;color:white;border:1px solid #52668b;border-radius:9px}
-textarea{min-height:75px;resize:vertical}
+textarea{min-height:70px}
 label{display:block;color:#cbd5e6;font-size:13px;margin-top:7px}
 .action{background:linear-gradient(120deg,#c99b45,#f0d48b);color:#17213b;border:0;border-radius:10px;padding:12px 18px;font-weight:bold;cursor:pointer;margin:5px 0}
 .secondary{background:#263b61;color:white;border:1px solid #637ba7;border-radius:9px;padding:10px;cursor:pointer;margin:3px}
 .danger{background:#542e3c;color:#fff;border:1px solid #a75c69;border-radius:9px;padding:9px;cursor:pointer;margin:3px}
-.hero,.squad,.task{background:#0d1830;border:1px solid #405578;border-radius:10px;padding:12px;margin:9px 0}
-.hero strong,.squad strong,.task strong{color:var(--gold)}
+.hero,.squad,.task,.event{background:#0d1830;border:1px solid #405578;border-radius:10px;padding:12px;margin:9px 0}
+.hero strong,.squad strong,.task strong,.event strong{color:var(--gold)}
 .muted{color:var(--muted);font-size:13px;line-height:1.7}
 .slot{background:#111e37;border:1px dashed #61769b;border-radius:9px;padding:10px;margin:7px 0}
-.locked{opacity:.65;border-color:#8b7448}
-.status{display:inline-block;background:#263b61;border-radius:7px;padding:5px 8px;font-size:12px;margin:4px 0}
-.activity{display:inline-flex;align-items:center;gap:5px;margin:7px 12px 7px 0;font-size:13px}
-.activity input{width:auto;margin:0}
-.row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
-.row select{flex:1;min-width:130px}
+.status,.badge{display:inline-block;background:#263b61;border-radius:7px;padding:5px 8px;font-size:12px;margin:4px}
+.good{background:#174d3b;color:#a8f0ce}
+.warn{background:#5a4720;color:#ffe0a0}
+.bad{background:#542e3c;color:#ffc0c8}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
 .stat{background:#0d1830;border:1px solid #405578;border-radius:12px;padding:13px;text-align:center}
 .stat b{display:block;font-size:25px;color:var(--gold);margin-bottom:5px}
 .stat span{font-size:12px;color:var(--muted)}
 .progress{height:12px;background:#263b61;border-radius:20px;overflow:hidden;margin:10px 0}
 .progress div{height:100%;background:linear-gradient(90deg,#c99b45,#f0d48b);width:0%}
-.tabs{display:flex;gap:8px;margin:12px 0}
+.tabs,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
 .tabs button{flex:1}
 .tabs button.active{background:#c99b45;color:#17213b}
-.task p{font-size:13px;color:var(--muted);line-height:1.6}
-.task small{color:#9eabc1}
-.badge{display:inline-block;padding:5px 8px;border-radius:7px;font-size:12px;margin:3px}
-.good{background:#174d3b;color:#a8f0ce}
-.warn{background:#5a4720;color:#ffe0a0}
-.bad{background:#542e3c;color:#ffc0c8}
-.neutral{background:#263b61;color:#cbd5e6}
+.activity{display:inline-flex;align-items:center;gap:5px;margin:7px 10px 7px 0;font-size:13px}
+.activity input{width:auto;margin:0}
+.flag{display:inline-block;width:25px;height:17px;vertical-align:middle;position:relative;margin-inline-end:5px;border:1px solid #ffffff55;overflow:hidden}
+.flag i{display:block;height:33.33%}
+.flag .r{background:#d62929}.flag .w{background:white}.flag .k{background:#111}
+.flag:before{content:"";position:absolute;left:0;top:0;width:0;height:0;border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:12px solid #1683c4;z-index:2}
+.flag:after{content:"★";position:absolute;left:1px;top:2px;font-size:7px;color:#d62929;z-index:3}
 footer{text-align:center;color:#8997b0;padding:25px 10px;font-size:12px}
 hr{border:0;border-top:1px solid #52668b55;margin:16px 0}
-@media(max-width:420px){.logo{font-size:23px}.grid{gap:9px}.card{padding:14px 8px}.stats{gap:7px}}
+@media(max-width:420px){.logo{font-size:23px}.grid{gap:9px}.card{padding:13px 7px}}
 </style>
 </head>
-
 <body>
 <header>
 <div class="crown">♛</div>
 <div class="logo">彡Sam彡 Game Agent</div>
-<div class="subtitle" id="subtitle">مساعدك الذكي للألعاب الاستراتيجية</div>
+<div class="subtitle" id="subtitle"></div>
 </header>
 
 <div class="topbar">
-<button class="smallbtn" onclick="toggleLanguage()" id="langBtn">English</button>
+<select id="language" onchange="changeLanguage()">
+<option value="ar">🇸🇴 العربية</option>
+<option value="en">🇬🇧 English</option>
+<option value="tr">🇹🇷 Türkçe</option>
+</select>
 <select id="gameSelect" onchange="saveGame()">
 <option value="Wolf War">Wolf War</option>
 <option value="Game 2">Game 2</option>
@@ -85,113 +86,90 @@ hr{border:0;border-top:1px solid #52668b55;margin:16px 0}
 </div>
 
 <main class="container">
-
 <section class="welcome">
-<h2 id="welcomeTitle">مرحباً بك في عالمك الاستراتيجي</h2>
-<p id="welcomeText">منصة واحدة لتنظيم أبطالك، تطوير تشكيلاتك، متابعة التحديثات، وتحسين خططك في ألعابك المفضلة.</p>
+<h2 id="welcomeTitle"></h2>
+<p id="welcomeText"></p>
 </section>
 
 <div class="grid">
-<div class="card" onclick="openPanel('heroes')"><div class="emoji">🦸</div><h3 id="c1">الأبطال</h3><p id="d1">إدارة وتطوير الأبطال</p></div>
-<div class="card" onclick="openPanel('formations')"><div class="emoji">⚔️</div><h3 id="c2">التشكيلات</h3><p id="d2">إدارة الفرق والأبطال</p></div>
-<div class="card" onclick="openPanel('performance')"><div class="emoji">📊</div><h3 id="c7">إنجازاتي اليومية والأسبوعية</h3><p id="d7">متابعة أداء Sam وسجل الإنجازات</p></div>
-<div class="card" onclick="openPanel('reader')"><div class="emoji">📷</div><h3 id="c3">قارئ الصور</h3><p id="d3">إضافة معلومات من الصور</p></div>
-<div class="card" onclick="openPanel('updates')"><div class="emoji">📜</div><h3 id="c4">التحديثات والمهام</h3><p id="d4">فهم التحديثات وتنظيم المهام</p></div>
-<div class="card" onclick="openPanel('data')"><div class="emoji">💾</div><h3 id="c5">بياناتي</h3><p id="d5">بياناتك المحفوظة</p></div>
-<div class="card" onclick="openPanel('assistant')"><div class="emoji">🧠</div><h3 id="c6">المساعد الاستراتيجي</h3><p id="d6">خطط ونصائح ذكية</p></div>
+<div class="card" onclick="openPanel('heroes')"><div class="emoji">🦸</div><h3 data-t="heroes"></h3><p data-t="heroesDesc"></p></div>
+<div class="card" onclick="openPanel('formations')"><div class="emoji">⚔️</div><h3 data-t="formations"></h3><p data-t="formationsDesc"></p></div>
+<div class="card" onclick="openPanel('performance')"><div class="emoji">📊</div><h3 data-t="performance"></h3><p data-t="performanceDesc"></p></div>
+<div class="card" onclick="openPanel('reader')"><div class="emoji">📷</div><h3 data-t="reader"></h3><p data-t="readerDesc"></p></div>
+<div class="card" onclick="openPanel('updates')"><div class="emoji">📜</div><h3 data-t="updates"></h3><p data-t="updatesDesc"></p></div>
+<div class="card" onclick="openPanel('data')"><div class="emoji">💾</div><h3 data-t="data"></h3><p data-t="dataDesc"></p></div>
+<div class="card" onclick="openPanel('assistant')"><div class="emoji">🧠</div><h3 data-t="assistant"></h3><p data-t="assistantDesc"></p></div>
 </div>
 
 <section class="panel" id="heroes">
-<h2 id="heroTitle">إدارة الأبطال</h2>
-<p class="muted" id="heroDesc">أضف أبطالك وسجّل مستوياتهم ونجومهم. تُحفظ البيانات على هذا الجهاز.</p>
-
-<label id="nameLabel">اسم البطل</label>
-<input id="heroName" placeholder="مثال: Brander">
-
-<label id="rarityLabel">الندرة</label>
+<h2 data-t="manageHeroes"></h2>
+<p class="muted" data-t="heroHelp"></p>
+<label data-t="heroName"></label>
+<input id="heroName" placeholder="Brander">
+<label data-t="rarity"></label>
 <select id="heroRarity" class="fieldselect">
-<option value="أسطوري">أسطوري</option>
-<option value="ملحمي">ملحمي</option>
-<option value="نادر">نادر</option>
+<option value="أسطوري">أسطوري</option><option value="ملحمي">ملحمي</option><option value="نادر">نادر</option>
 </select>
-
-<label id="levelLabel">المستوى</label>
-<input id="heroLevel" type="number" min="1" placeholder="100">
-
-<label id="starsLabel">النجوم</label>
-<input id="heroStars" type="number" min="0" max="10" step="0.5" placeholder="3">
-
-<label id="typeLabel">الفئة</label>
+<label data-t="level"></label><input id="heroLevel" type="number" min="1" placeholder="100">
+<label data-t="stars"></label><input id="heroStars" type="number" min="0" max="10" step=".5" placeholder="3">
+<label data-t="type"></label>
 <select id="heroType" class="fieldselect">
-<option value="شمسي">شمسي</option>
-<option value="قمري">قمري</option>
-<option value="نجمي">نجمي</option>
-<option value="غير محدد">غير محدد</option>
+<option value="شمسي">شمسي</option><option value="قمري">قمري</option><option value="نجمي">نجمي</option><option value="غير محدد">غير محدد</option>
 </select>
-
-<button class="action" onclick="addHero()" id="addHeroBtn">حفظ البطل</button>
+<button class="action" onclick="addHero()" data-t="saveHero"></button>
 <div id="heroList"></div>
 </section>
 
 <section class="panel" id="formations">
-<h2 id="formationTitle">SMART SQUAD MANAGER</h2>
-<p class="muted" id="formationText">إدارة فرقك وتوزيع الأبطال ومتابعة حالة كل فرقة.</p>
-<p class="muted" id="squadRules">لديك 3 فرق مجانية، كل فريق يتكون من 5 أبطال. الفريق الرابع مقفل.</p>
+<h2>SMART SQUAD MANAGER</h2>
+<p class="muted" data-t="squadHelp"></p>
 <div id="squadArea"></div>
 </section>
 
 <section class="panel" id="performance">
 <h2>SAM DAILY PERFORMANCE</h2>
-<p class="muted" id="performanceIntro">لوحة متابعة إنجازات Sam والعمل اليومي. تُسجل الإنجازات هنا يدوياً في هذه النسخة.</p>
-
-<label id="workStatusLabel">حالة عمل Sam</label>
+<p class="muted" data-t="performanceIntro"></p>
+<label data-t="workStatus"></label>
 <select id="workStatus" class="fieldselect" onchange="saveWorkStatus()">
-<option value="idle">متوقف / لا يعمل</option>
-<option value="active">يعمل</option>
-<option value="paused">متوقف مؤقتاً</option>
-<option value="attention">يحتاج تدخلك</option>
+<option value="idle" data-t="idle"></option>
+<option value="active" data-t="active"></option>
+<option value="paused" data-t="paused"></option>
+<option value="attention" data-t="attention"></option>
 </select>
-<p id="workStatusNote" class="muted">هذه الحالة تسجل ما تحدده أنت، ولا تعني أن Sam ينفذ مهام اللعبة تلقائياً.</p>
+<p class="muted" data-t="manualStatusNote"></p>
 
 <div class="stats">
-<div class="stat"><b id="completedCount">0</b><span id="completedLabel">مهام مكتملة</span></div>
-<div class="stat"><b id="progressCount">0</b><span id="progressLabel">قيد التنفيذ</span></div>
-<div class="stat"><b id="blockedCount">0</b><span id="blockedLabel">متعذرة</span></div>
-<div class="stat"><b id="totalCount">0</b><span id="totalLabel">إجمالي المهام</span></div>
+<div class="stat"><b id="completedCount">0</b><span data-t="completed"></span></div>
+<div class="stat"><b id="progressCount">0</b><span data-t="inProgress"></span></div>
+<div class="stat"><b id="blockedCount">0</b><span data-t="blocked"></span></div>
+<div class="stat"><b id="totalCount">0</b><span data-t="total"></span></div>
 </div>
-
-<label id="rateLabel">نسبة الإنجاز</label>
+<label data-t="completionRate"></label>
 <div class="progress"><div id="progressBar"></div></div>
-<p class="muted" id="rateText">0% من المهام المسجلة مكتملة</p>
+<p class="muted" id="rateText"></p>
 
 <hr>
-<h3 id="addTaskTitle">تسجيل مهمة جديدة</h3>
-<label id="taskNameLabel">اسم المهمة</label>
-<input id="taskName" placeholder="مثال: ترقية المبنى الرئيسي">
-
-<label id="taskSourceLabel">من نفذ المهمة؟</label>
+<h3 data-t="newTask"></h3>
+<label data-t="taskName"></label><input id="taskName">
+<label data-t="performedBy"></label>
 <select id="taskSource" class="fieldselect">
-<option value="Sam">Sam</option>
-<option value="User">أنا</option>
+<option value="Sam">Sam</option><option value="User" data-t="me"></option>
 </select>
-
-<label id="taskStatusLabel">حالة المهمة</label>
+<label data-t="taskStatus"></label>
 <select id="taskStatus" class="fieldselect">
-<option value="todo">لم تبدأ</option>
-<option value="doing">قيد التنفيذ</option>
-<option value="done">مكتملة</option>
-<option value="blocked">متعذرة</option>
+<option value="todo" data-t="todo"></option>
+<option value="doing" data-t="inProgress"></option>
+<option value="done" data-t="completed"></option>
+<option value="blocked" data-t="blocked"></option>
 </select>
-
-<label id="taskNotesLabel">ملاحظات (اختياري)</label>
-<textarea id="taskNotes" placeholder="تفاصيل المهمة أو سبب التعثر"></textarea>
-<button class="action" onclick="addTask()" id="addTaskBtn">حفظ المهمة</button>
+<label data-t="notes"></label><textarea id="taskNotes"></textarea>
+<button class="action" onclick="addTask()" data-t="saveTask"></button>
 
 <hr>
-<h3 id="historyTitle">سجل الإنجازات</h3>
+<h3 data-t="history"></h3>
 <div class="tabs">
-<button class="secondary active" id="dailyTab" onclick="showHistory('daily')">يومي</button>
-<button class="secondary" id="weeklyTab" onclick="showHistory('weekly')">أسبوعي</button>
+<button class="secondary active" id="dailyTab" onclick="showHistory('daily')" data-t="daily"></button>
+<button class="secondary" id="weeklyTab" onclick="showHistory('weekly')" data-t="weekly"></button>
 </div>
 <div id="historyHeading" class="muted"></div>
 <div id="historyStats"></div>
@@ -199,141 +177,198 @@ hr{border:0;border-top:1px solid #52668b55;margin:16px 0}
 </section>
 
 <section class="panel" id="reader">
-<h2 id="readerTitle">قارئ الصور</h2>
-<p class="muted" id="readerText">ستتم إضافة إمكانية قراءة صور الأبطال وبيانات اللعبة في مرحلة لاحقة. حالياً يمكنك إدخال بيانات الأبطال يدوياً من قسم الأبطال.</p>
+<h2 data-t="reader"></h2>
+<p class="muted" data-t="readerHelp"></p>
 </section>
-
 <section class="panel" id="updates">
-<h2 id="updatesTitle">التحديثات والمهام</h2>
-<p class="muted" id="updatesText">سيكون هذا القسم مخصصاً لمتابعة تحديثات الألعاب وشرح المهام الجديدة وتحويلها إلى خطوات عملية. يحتاج جلب التحديثات إلى اتصال بالإنترنت.</p>
+<h2 data-t="updates"></h2>
+<p class="muted" data-t="updatesHelp"></p>
 </section>
-
 <section class="panel" id="data">
-<h2 id="dataTitle">بياناتي</h2>
-<p class="muted" id="dataText">بيانات الأبطال والتشكيلات والإنجازات محفوظة محلياً على هذا الجهاز.</p>
-<button class="secondary" onclick="exportData()" id="exportBtn">تصدير نسخة احتياطية</button>
+<h2 data-t="data"></h2>
+<p class="muted" data-t="dataHelp"></p>
+<button class="secondary" onclick="exportData()" data-t="export"></button>
 </section>
-
 <section class="panel" id="assistant">
-<h2 id="assistantTitle">المساعد الاستراتيجي</h2>
-<p class="muted" id="assistantText">هدفنا بناء مساعد يحلل بياناتك، يقترح أفضل التشكيلات، ويساعدك على ترتيب أولويات التطوير.</p>
+<h2 data-t="assistant"></h2>
+<p class="muted" data-t="assistantHelp"></p>
 </section>
-
 </main>
-
-<footer>
-彡Sam彡 Game Agent · Your Smart Strategy Gaming Assistant
-<br>♛ Built for strategy players ♛
-</footer>
+<footer>彡Sam彡 Game Agent · Your Smart Strategy Gaming Assistant<br>♛ Built for strategy players ♛</footer>
 
 <script>
+const words={
+ar:{
+subtitle:"مساعدك الذكي للألعاب الاستراتيجية",welcomeTitle:"مرحباً بك في عالمك الاستراتيجي",welcomeText:"منصة واحدة لتنظيم أبطالك وتشكيلاتك ومهامك في ألعابك المفضلة.",
+heroes:"الأبطال",heroesDesc:"إدارة وتطوير الأبطال",formations:"التشكيلات",formationsDesc:"إدارة الفرق والأبطال",
+performance:"إنجازاتي اليومية والأسبوعية",performanceDesc:"متابعة أداء Sam وسجل الإنجازات",reader:"قارئ الصور",readerDesc:"إضافة معلومات من الصور",
+updates:"التحديثات والمهام",updatesDesc:"متابعة المهام والتحديثات",data:"بياناتي",dataDesc:"بياناتك المحفوظة",
+assistant:"المساعد الاستراتيجي",assistantDesc:"خطط ونصائح ذكية",manageHeroes:"إدارة الأبطال",
+heroHelp:"أضف أبطالك وسجّل مستوياتهم ونجومهم. تُحفظ البيانات على هذا الجهاز.",
+heroName:"اسم البطل",rarity:"الندرة",level:"المستوى",stars:"النجوم",type:"الفئة",saveHero:"حفظ البطل",
+squadHelp:"لديك 3 فرق مجانية، كل فريق يتكون من 5 أبطال. الفريق الرابع مقفل.",
+performanceIntro:"لوحة متابعة الإنجازات. يتم تسجيل الأحداث والتغييرات تلقائياً عند استخدام هذه الواجهة.",
+workStatus:"حالة عمل Sam",idle:"متوقف / لا يعمل",active:"يعمل",paused:"متوقف مؤقتاً",attention:"يحتاج تدخلك",
+manualStatusNote:"تغيير الحالة هنا يدوي ولا يعني أن Sam ينفذ مهام اللعبة تلقائياً.",
+completed:"مهام مكتملة",inProgress:"قيد التنفيذ",blocked:"متعذرة",total:"إجمالي المهام",completionRate:"نسبة الإنجاز",
+newTask:"تسجيل مهمة جديدة",taskName:"اسم المهمة",performedBy:"من نفذ المهمة؟",me:"أنا",taskStatus:"حالة المهمة",
+todo:"لم تبدأ",notes:"ملاحظات",saveTask:"حفظ المهمة",history:"سجل الأحداث والإنجازات",daily:"يومي",weekly:"أسبوعي",
+readerHelp:"قراءة الصور واستخراج بيانات اللعبة ستضاف في مرحلة لاحقة.",updatesHelp:"متابعة التحديثات والمهام تحتاج إلى إضافة مصادر اتصال بالإنترنت.",
+dataHelp:"بيانات الأبطال والتشكيلات والإنجازات محفوظة محلياً على هذا الجهاز.",export:"تصدير نسخة احتياطية",
+assistantHelp:"سيحلل Sam بياناتك ويقترح خططاً استراتيجية عند تطوير محرك الذكاء.",
+inCastle:"في القلعة",inAttack:"في هجوم",mission:"المهمة",chooseMission:"اختر نوع المهمة",
+attack:"هجوم",defense:"دفاع",other:"مهمة أخرى",chooseHero:"اختر بطلاً",empty:"فارغة",slot:"الخانة",
+send:"إرسال الفريق",returnHome:"إعادة الفريق للقلعة",delete:"حذف",notAssigned:"غير مضاف إلى فريق",
+activities:"أنشطة البطل المستقلة عن التشكيلات",gather:"جمع الموارد",caravans:"العربات",event:"الفعالية القتالية",
+removeFirst:"أزل البطل من فريقه أولاً.",confirmDelete:"هل تريد حذف هذا البطل؟",
+noHeroes:"لم تتم إضافة أبطال بعد.",noTasks:"لا توجد أحداث في هذه الفترة.",date:"التاريخ",
+time:"الوقت",actor:"المنفذ",eventName:"الحدث",status:"الحالة",created:"إنشاء مهمة",changed:"تغيير حالة مهمة",
+workChanged:"تغيير حالة عمل Sam",from:"من",to:"إلى",taskCreated:"تم تسجيل المهمة",daySummary:"ملخص اليوم",
+weekSummary:"ملخص الأسبوع",days:"أيام بها أحداث",taskCount:"عدد الأحداث",noName:"اكتب اسم المهمة أولاً",
+exported:"تم تجهيز النسخة الاحتياطية"
+},
+en:{
+subtitle:"Your smart strategy gaming assistant",welcomeTitle:"Welcome to your strategy world",welcomeText:"One platform to organize heroes, squads and tasks across your favorite games.",
+heroes:"Heroes",heroesDesc:"Manage and upgrade heroes",formations:"Formations",formationsDesc:"Manage squads and heroes",
+performance:"Daily & Weekly Achievements",performanceDesc:"Sam performance and achievement log",reader:"Image Reader",readerDesc:"Add information from images",
+updates:"Updates & Tasks",updatesDesc:"Track tasks and updates",data:"My Data",dataDesc:"Your saved data",
+assistant:"Strategy Assistant",assistantDesc:"Plans and smart advice",manageHeroes:"Hero Management",
+heroHelp:"Add heroes and record their levels and stars. Data is saved on this device.",
+heroName:"Hero name",rarity:"Rarity",level:"Level",stars:"Stars",type:"Faction",saveHero:"Save hero",
+squadHelp:"You have 3 free squads, each with 5 hero slots. Squad 4 is locked.",
+performanceIntro:"Achievement dashboard. Events and changes are logged when you use this interface.",
+workStatus:"Sam work status",idle:"Idle",active:"Working",paused:"Paused",attention:"Needs your attention",
+manualStatusNote:"This status is set manually. It does not mean Sam automatically plays the game.",
+completed:"Completed",inProgress:"In progress",blocked:"Blocked",total:"Total tasks",completionRate:"Completion rate",
+newTask:"Add new task",taskName:"Task name",performedBy:"Performed by",me:"Me",taskStatus:"Task status",
+todo:"Not started",notes:"Notes",saveTask:"Save task",history:"Event & achievement log",daily:"Daily",weekly:"Weekly",
+readerHelp:"Image reading and game data extraction will be added in a later phase.",updatesHelp:"Tracking updates requires online data sources.",
+dataHelp:"Heroes, squads and achievement data are saved locally on this device.",export:"Export backup",
+assistantHelp:"Sam will analyze your data and suggest strategies as the intelligence engine develops.",
+inCastle:"In castle",inAttack:"In attack",mission:"Mission",chooseMission:"Choose mission",
+attack:"Attack",defense:"Defense",other:"Other",chooseHero:"Choose hero",empty:"Empty",slot:"Slot",
+send:"Send squad",returnHome:"Return squad",delete:"Delete",notAssigned:"Not assigned to a squad",
+activities:"Hero activities independent from squads",gather:"Resource gathering",caravans:"Caravans",event:"Combat event",
+removeFirst:"Remove this hero from their squad first.",confirmDelete:"Delete this hero?",
+noHeroes:"No heroes added yet.",noTasks:"No events in this period.",date:"Date",
+time:"Time",actor:"Performed by",eventName:"Event",status:"Status",created:"Task created",changed:"Task status changed",
+workChanged:"Sam work status changed",from:"From",to:"To",taskCreated:"Task saved",daySummary:"Daily summary",
+weekSummary:"Weekly summary",days:"Days with events",taskCount:"Number of events",noName:"Enter a task name first",
+exported:"Backup prepared"
+},
+tr:{
+subtitle:"Strateji oyunları için akıllı yardımcınız",welcomeTitle:"Strateji dünyanıza hoş geldiniz",welcomeText:"Kahramanlarınızı, takımlarınızı ve görevlerinizi tek platformda yönetin.",
+heroes:"Kahramanlar",heroesDesc:"Kahramanları yönetin",formations:"Takımlar",formationsDesc:"Takımları yönetin",
+performance:"Günlük ve Haftalık Başarılar",performanceDesc:"Sam performansı ve başarı kaydı",reader:"Görsel Okuyucu",readerDesc:"Görsellerden bilgi ekle",
+updates:"Güncellemeler ve Görevler",updatesDesc:"Görevleri takip et",data:"Verilerim",dataDesc:"Kaydedilen veriler",
+assistant:"Strateji Asistanı",assistantDesc:"Planlar ve öneriler",manageHeroes:"Kahraman Yönetimi",
+heroHelp:"Kahramanlarınızı ve seviyelerini kaydedin. Veriler bu cihazda saklanır.",
+heroName:"Kahraman adı",rarity:"Nadirlik",level:"Seviye",stars:"Yıldız",type:"Sınıf",saveHero:"Kahramanı kaydet",
+squadHelp:"3 ücretsiz takımınız var. Her takımda 5 kahraman bulunur. Dördüncü takım kilitlidir.",
+performanceIntro:"Başarı paneli. Bu arayüzde yapılan değişiklikler kaydedilir.",
+workStatus:"Sam çalışma durumu",idle:"Boşta",active:"Çalışıyor",paused:"Duraklatıldı",attention:"Dikkatiniz gerekiyor",
+manualStatusNote:"Bu durum manuel olarak ayarlanır. Sam'in oyunu otomatik oynadığı anlamına gelmez.",
+completed:"Tamamlandı",inProgress:"Devam ediyor",blocked:"Engellendi",total:"Toplam görev",completionRate:"Tamamlanma oranı",
+newTask:"Yeni görev ekle",taskName:"Görev adı",performedBy:"Kim yaptı?",me:"Ben",taskStatus:"Görev durumu",
+todo:"Başlamadı",notes:"Notlar",saveTask:"Görevi kaydet",history:"Etkinlik ve başarı kaydı",daily:"Günlük",weekly:"Haftalık",
+readerHelp:"Görsel okuma daha sonraki bir aşamada eklenecek.",updatesHelp:"Güncellemeleri takip etmek için çevrimiçi kaynaklar gerekir.",
+dataHelp:"Kahramanlar, takımlar ve başarılar bu cihazda saklanır.",export:"Yedek dışa aktar",
+assistantHelp:"Sam, yapay zekâ motoru geliştikçe verilerinizi analiz edip öneriler sunacak.",
+inCastle:"Kalede",inAttack:"Saldırıda",mission:"Görev",chooseMission:"Görev seç",
+attack:"Saldırı",defense:"Savunma",other:"Diğer",chooseHero:"Kahraman seç",empty:"Boş",slot:"Yuva",
+send:"Takımı gönder",returnHome:"Takımı geri çağır",delete:"Sil",notAssigned:"Bir takıma atanmamış",
+activities:"Takımdan bağımsız kahraman etkinlikleri",gather:"Kaynak toplama",caravans:"Kervanlar",event:"Savaş etkinliği",
+removeFirst:"Önce kahramanı takımından çıkarın.",confirmDelete:"Bu kahramanı silmek istiyor musunuz?",
+noHeroes:"Henüz kahraman eklenmedi.",noTasks:"Bu dönemde etkinlik yok.",date:"Tarih",
+time:"Saat",actor:"Yapan",eventName:"Etkinlik",status:"Durum",created:"Görev oluşturuldu",changed:"Görev durumu değişti",
+workChanged:"Sam çalışma durumu değişti",from:"Önce",to:"Sonra",taskCreated:"Görev kaydedildi",daySummary:"Günlük özet",
+weekSummary:"Haftalık özet",days:"Etkinlik olan günler",taskCount:"Etkinlik sayısı",noName:"Görev adı girin",
+exported:"Yedek hazırlandı"
+}
+};
+
 let lang=localStorage.getItem('samLang')||'ar';
 let currentGame=localStorage.getItem('samGame')||'Wolf War';
 let historyMode='daily';
 
-function keyFor(prefix,game=currentGame){
-return prefix+'_'+encodeURIComponent(game);
-}
+function tr(k){return (words[lang]&&words[lang][k])||words.en[k]||k}
+function keyFor(prefix,game=currentGame){return prefix+'_'+encodeURIComponent(game)}
 function heroesKey(game=currentGame){return keyFor('samHeroes',game)}
 function squadsKey(game=currentGame){return keyFor('samSquads',game)}
 function tasksKey(game=currentGame){return keyFor('samTasks',game)}
+function eventsKey(game=currentGame){return keyFor('samEvents',game)}
 function workKey(game=currentGame){return keyFor('samWorkStatus',game)}
-
-function makeId(){
-return 'id'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-}
-function localDate(date=new Date()){
-let y=date.getFullYear();
-let m=String(date.getMonth()+1).padStart(2,'0');
-let d=String(date.getDate()).padStart(2,'0');
-return y+'-'+m+'-'+d;
-}
-function weekStart(date=new Date()){
-let d=new Date(date.getFullYear(),date.getMonth(),date.getDate());
-let day=(d.getDay()+6)%7;
-d.setDate(d.getDate()-day);
-return localDate(d);
-}
-function dateLabel(value){
-if(!value)return '';
-let parts=value.split('-');
-return parts[2]+'/'+parts[1]+'/'+parts[0];
-}
-function readArray(key){
-try{
-let value=JSON.parse(localStorage.getItem(key)||'[]');
-return Array.isArray(value)?value:[];
-}catch(e){return []}
-}
+function makeId(){return 'id'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function localDate(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function weekStart(d=new Date()){let x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return localDate(x)}
+function dateLabel(v){if(!v)return '';let p=v.split('-');return p[2]+'/'+p[1]+'/'+p[0]}
+function timeLabel(v){return new Date(v).toLocaleTimeString(lang==='ar'?'ar':lang==='tr'?'tr-TR':'en',{hour:'2-digit',minute:'2-digit'})}
+function readArray(k){try{let x=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(x)?x:[]}catch(e){return []}}
 
 function loadHeroes(game=currentGame){
 let saved=localStorage.getItem(heroesKey(game));
-if(saved!==null){
-let list=readArray(heroesKey(game));
-list.forEach(h=>{
-if(!h.id)h.id=makeId();
-if(!Array.isArray(h.activities))h.activities=[];
-});
-return list;
-}
-if(game==='Wolf War'){
-let old=localStorage.getItem('samHeroes');
-if(old!==null){
-let list=[];
-try{list=JSON.parse(old)||[]}catch(e){}
-list.forEach(h=>{
-if(!h.id)h.id=makeId();
-if(!Array.isArray(h.activities))h.activities=[];
-});
-localStorage.setItem(heroesKey(game),JSON.stringify(list));
-return list;
-}
+if(saved!==null)return readArray(heroesKey(game));
+if(game==='Wolf War'&&localStorage.getItem('samHeroes')!==null){
+let old=readArray('samHeroes');localStorage.setItem(heroesKey(game),JSON.stringify(old));return old;
 }
 return [];
 }
-let heroes=loadHeroes(currentGame);
-
-function saveHeroes(){
-localStorage.setItem(heroesKey(),JSON.stringify(heroes));
-}
-
-function defaultSquads(){
-return [0,1,2].map(n=>({
-name:'الفريق '+(n+1),
-heroes:[null,null,null,null,null],
-status:'home',
-mission:''
-}));
-}
-function loadSquads(){
-let s=readArray(squadsKey());
-if(s.length===3){
-s.forEach(team=>{
-if(!Array.isArray(team.heroes))team.heroes=[];
-while(team.heroes.length<5)team.heroes.push(null);
-team.heroes=team.heroes.slice(0,5);
-if(!team.status)team.status='home';
-});
-return s;
-}
-return defaultSquads();
-}
+let heroes=loadHeroes();
+function saveHeroes(){localStorage.setItem(heroesKey(),JSON.stringify(heroes))}
+function defaultSquads(){return [0,1,2].map(n=>({name:'Squad '+(n+1),heroes:[null,null,null,null,null],status:'home',mission:''}))}
+function loadSquads(){let s=readArray(squadsKey());if(s.length!==3)return defaultSquads();s.forEach(t=>{if(!Array.isArray(t.heroes))t.heroes=[];while(t.heroes.length<5)t.heroes.push(null);t.heroes=t.heroes.slice(0,5);if(!t.status)t.status='home'});return s}
 let squads=loadSquads();
-function saveSquads(){
-localStorage.setItem(squadsKey(),JSON.stringify(squads));
-}
-
+function saveSquads(){localStorage.setItem(squadsKey(),JSON.stringify(squads))}
 let tasks=readArray(tasksKey());
-function saveTasks(){
-localStorage.setItem(tasksKey(),JSON.stringify(tasks));
+function saveTasks(){localStorage.setItem(tasksKey(),JSON.stringify(tasks))}
+let events=readArray(eventsKey());
+function saveEvents(){localStorage.setItem(eventsKey(),JSON.stringify(events))}
+
+function logEvent(type,details={}){
+let now=new Date();
+events.push({id:makeId(),type,details,actor:details.actor||'User',date:localDate(now),timestamp:now.getTime()});
+saveEvents();
 }
-function getWorkStatus(){
-return localStorage.getItem(workKey())||'idle';
+function migrateEvents(){
+if(events.length||!tasks.length)return;
+tasks.forEach(t=>{
+if(t.createdDate){
+events.push({id:makeId(),type:'taskCreated',actor:t.source||'User',date:t.createdDate,timestamp:t.createdAt||Date.now(),details:{name:t.name,status:t.status,legacy:true}});
 }
+});
+saveEvents();
+}
+migrateEvents();
+
+function getWorkStatus(){return localStorage.getItem(workKey())||'idle'}
 function saveWorkStatus(){
-localStorage.setItem(workKey(),document.getElementById('workStatus').value);
+let next=document.getElementById('workStatus').value;
+let old=getWorkStatus();
+localStorage.setItem(workKey(),next);
+if(old!==next)logEvent('workChanged',{actor:'User',from:old,to:next});
+renderPerformance();
 }
 
+function changeLanguage(){
+lang=document.getElementById('language').value;
+localStorage.setItem('samLang',lang);
+applyLanguage();
+renderAll();
+}
+function applyLanguage(){
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+document.getElementById('language').value=lang;
+document.getElementById('subtitle').textContent=tr('subtitle');
+document.getElementById('welcomeTitle').textContent=tr('welcomeTitle');
+document.getElementById('welcomeText').textContent=tr('welcomeText');
+document.querySelectorAll('[data-t]').forEach(el=>{let k=el.getAttribute('data-t');el.textContent=tr(k)});
+document.querySelectorAll('#heroRarity option').forEach((o,i)=>o.textContent=lang==='ar'?['أسطوري','ملحمي','نادر'][i]:lang==='tr'?['Efsanevi','Destansı','Nadir'][i]:['Legendary','Epic','Rare'][i]);
+document.querySelectorAll('#heroType option').forEach((o,i)=>o.textContent=lang==='ar'?['شمسي','قمري','نجمي','غير محدد'][i]:lang==='tr'?['Güneş','Ay','Yıldız','Belirsiz'][i]:['Solar','Lunar','Star','Unspecified'][i]);
+document.querySelectorAll('#taskStatus option').forEach((o,i)=>o.textContent=tr(['todo','inProgress','completed','blocked'][i]));
+document.querySelector('#taskSource option[value="User"]').textContent=tr('me');
+document.querySelectorAll('#workStatus option').forEach((o,i)=>o.textContent=tr(['idle','active','paused','attention'][i]));
+}
 function openPanel(id){
 document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
 document.getElementById(id).classList.add('active');
@@ -341,536 +376,166 @@ if(id==='formations')renderSquads();
 if(id==='performance')renderPerformance();
 document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
 }
-
 function saveGame(){
 currentGame=document.getElementById('gameSelect').value;
 localStorage.setItem('samGame',currentGame);
-heroes=loadHeroes(currentGame);
-squads=loadSquads();
-tasks=readArray(tasksKey());
-renderHeroes();
-renderSquads();
-renderPerformance();
+heroes=loadHeroes();squads=loadSquads();tasks=readArray(tasksKey());events=readArray(eventsKey());migrateEvents();
+renderAll();
 }
+function renderAll(){renderHeroes();renderSquads();renderPerformance()}
 document.getElementById('gameSelect').value=currentGame;
+document.getElementById('language').value=lang;
 
 function addHero(){
 let name=document.getElementById('heroName').value.trim();
-if(!name){
-alert(lang==='ar'?'اكتب اسم البطل أولاً':'Enter the hero name first');
-return;
+if(!name){alert(tr('noName'));return}
+heroes.push({id:makeId(),name,rarity:document.getElementById('heroRarity').value,level:document.getElementById('heroLevel').value||'—',stars:document.getElementById('heroStars').value||'—',type:document.getElementById('heroType').value,activities:[]});
+saveHeroes();['heroName','heroLevel','heroStars'].forEach(id=>document.getElementById(id).value='');renderHeroes();renderSquads();
 }
-heroes.push({
-id:makeId(),
-name:name,
-rarity:document.getElementById('heroRarity').value,
-level:document.getElementById('heroLevel').value||'—',
-stars:document.getElementById('heroStars').value||'—',
-type:document.getElementById('heroType').value,
-activities:[]
-});
-saveHeroes();
-['heroName','heroLevel','heroStars'].forEach(id=>document.getElementById(id).value='');
-renderHeroes();
-renderSquads();
-}
-
-function assignedSquad(heroId){
-return squads.findIndex(s=>s.heroes.includes(heroId));
-}
-function activityNames(){
-return lang==='ar'?['جمع الموارد','العربات','الفعالية القتالية']:['Resource gathering','Caravans','Combat event'];
-}
+function assignedSquad(id){return squads.findIndex(s=>s.heroes.includes(id))}
 function renderHeroes(){
-let list=document.getElementById('heroList');
-list.innerHTML='';
-if(!heroes.length){
-list.innerHTML='<p class="muted">'+(lang==='ar'?'لم تتم إضافة أبطال بعد.':'No heroes added yet.')+'</p>';
-return;
-}
+let list=document.getElementById('heroList');list.innerHTML='';
+if(!heroes.length){list.textContent=tr('noHeroes');return}
 heroes.forEach((h,i)=>{
-if(!h.id)h.id=makeId();
-if(!Array.isArray(h.activities))h.activities=[];
-let div=document.createElement('div');
-div.className='hero';
-let title=document.createElement('strong');
-title.textContent=h.name;
-let details=document.createElement('p');
-details.className='muted';
-details.textContent=h.rarity+' · '+h.type+' · '+(lang==='ar'?'المستوى: ':'Level: ')+h.level+' · '+(lang==='ar'?'النجوم: ':'Stars: ')+h.stars;
-let activity=document.createElement('div');
-let heading=document.createElement('p');
-heading.className='muted';
-heading.textContent=lang==='ar'?'أنشطة البطل (مستقلة عن التشكيلات):':'Hero activities (independent from squads):';
-activity.appendChild(heading);
-activityNames().forEach((name,index)=>{
-let label=document.createElement('label');
-label.className='activity';
-let cb=document.createElement('input');
-cb.type='checkbox';
-cb.checked=h.activities.includes(index);
-cb.onchange=()=>{
-if(cb.checked){
-if(!h.activities.includes(index))h.activities.push(index);
-}else{
-h.activities=h.activities.filter(x=>x!==index);
-}
-saveHeroes();
-};
-label.append(cb,document.createTextNode(name));
-activity.appendChild(label);
+if(!h.id)h.id=makeId();if(!Array.isArray(h.activities))h.activities=[];
+let box=document.createElement('div');box.className='hero';
+let title=document.createElement('strong');title.textContent=h.name;
+let details=document.createElement('p');details.className='muted';details.textContent=h.rarity+' · '+h.type+' · '+tr('level')+': '+h.level+' · '+tr('stars')+': '+h.stars;
+let heading=document.createElement('p');heading.className='muted';heading.textContent=tr('activities');
+box.append(title,details,heading);
+[tr('gather'),tr('caravans'),tr('event')].forEach((name,n)=>{
+let label=document.createElement('label');label.className='activity';
+let cb=document.createElement('input');cb.type='checkbox';cb.checked=h.activities.includes(n);
+cb.onchange=()=>{if(cb.checked){if(!h.activities.includes(n))h.activities.push(n)}else h.activities=h.activities.filter(x=>x!==n);saveHeroes()};
+label.append(cb,document.createTextNode(name));box.append(label);
 });
-let squadIndex=assignedSquad(h.id);
-let squadInfo=document.createElement('p');
-squadInfo.className='muted';
-squadInfo.textContent=squadIndex<0?(lang==='ar'?'غير مضاف إلى فريق':'Not assigned to a squad'):(lang==='ar'?'الفريق: ':'Squad: ')+(squadIndex+1);
-let del=document.createElement('button');
-del.className='secondary';
-del.textContent=lang==='ar'?'حذف':'Delete';
-del.onclick=()=>{
-if(assignedSquad(h.id)>=0){
-alert(lang==='ar'?'أزل البطل من فريقه أولاً.':'Remove the hero from their squad first.');
-return;
-}
-if(!confirm(lang==='ar'?'هل تريد حذف هذا البطل؟':'Delete this hero?'))return;
-heroes.splice(i,1);
-saveHeroes();
-renderHeroes();
-renderSquads();
-};
-div.append(title,details,activity,squadInfo,del);
-list.appendChild(div);
+let owner=assignedSquad(h.id);let info=document.createElement('p');info.className='muted';info.textContent=owner<0?tr('notAssigned'):tr('formations')+' '+(owner+1);
+let del=document.createElement('button');del.className='danger';del.textContent=tr('delete');
+del.onclick=()=>{if(assignedSquad(h.id)>=0){alert(tr('removeFirst'));return}if(!confirm(tr('confirmDelete')))return;heroes.splice(i,1);saveHeroes();renderAll()};
+box.append(info,del);list.append(box);
 });
 }
-
-function squadName(index){
-return lang==='ar'?'الفريق '+(index+1):'Squad '+(index+1);
+function squadName(i){return (lang==='ar'?'الفريق ':'Squad ')+(i+1)}
+function assignHero(team,slot,id){
+let old=assignedSquad(id);
+if(old>=0&&old!==team){
+if(squads[old].status!=='home'){alert(tr('removeFirst'));renderSquads();return}
+squads[old].heroes=squads[old].heroes.map(x=>x===id?null:x);
+}
+squads[team].heroes[slot]=id||null;saveSquads();renderSquads();renderHeroes();
 }
 function renderSquads(){
-let area=document.getElementById('squadArea');
-if(!area)return;
-area.innerHTML='';
+let area=document.getElementById('squadArea');if(!area)return;area.innerHTML='';
 squads.forEach((s,index)=>{
-let box=document.createElement('div');
-box.className='squad';
-let title=document.createElement('strong');
-title.textContent=squadName(index);
-let status=document.createElement('div');
-status.className='status';
-status.textContent=s.status==='attack'?(lang==='ar'?'⚔️ في هجوم':'⚔️ In attack'):(lang==='ar'?'🏰 في القلعة':'🏰 In castle');
-let mission=document.createElement('p');
-mission.className='muted';
-mission.textContent=s.mission?(lang==='ar'?'المهمة: ':'Mission: ')+s.mission:'';
-box.append(title,status,mission);
-
+let box=document.createElement('div');box.className='squad';
+let title=document.createElement('strong');title.textContent=squadName(index);
+let status=document.createElement('span');status.className='status';status.textContent=s.status==='attack'?'⚔️ '+tr('inAttack'):'🏰 '+tr('inCastle');
+box.append(title,status);
+let mission=document.createElement('select');mission.className='fieldselect';
+mission.innerHTML='<option value="">'+tr('chooseMission')+'</option><option value="Attack">'+tr('attack')+'</option><option value="Defense">'+tr('defense')+'</option><option value="Other">'+tr('other')+'</option>';
+mission.value=s.mission||'';mission.disabled=s.status==='attack';
+mission.onchange=()=>{s.mission=mission.value;saveSquads()};
+let missionLabel=document.createElement('label');missionLabel.textContent=tr('mission');box.append(missionLabel,mission);
 for(let slot=0;slot<5;slot++){
-let row=document.createElement('div');
-row.className='slot';
-let currentId=s.heroes[slot];
-let currentHero=heroes.find(h=>h.id===currentId);
-let label=document.createElement('span');
-label.textContent=(lang==='ar'?'الخانة ':'Slot ')+(slot+1)+': '+(currentHero?currentHero.name:(lang==='ar'?'فارغة':'Empty'));
-row.appendChild(label);
-
-if(s.status==='home'){
-let select=document.createElement('select');
-select.className='fieldselect';
-let empty=document.createElement('option');
-empty.value='';
-empty.textContent=lang==='ar'?'اختر بطلاً':'Choose a hero';
-select.appendChild(empty);
+let row=document.createElement('div');row.className='slot';
+let select=document.createElement('select');select.className='fieldselect';
+let empty=document.createElement('option');empty.value='';empty.textContent=tr('chooseHero');select.append(empty);
 heroes.forEach(h=>{
 let owner=assignedSquad(h.id);
-let available=owner===-1||owner===index||(owner>=0&&squads[owner].status==='home');
-if(available){
-let opt=document.createElement('option');
-opt.value=h.id;
-opt.textContent=h.name;
-if(h.id===currentId)opt.selected=true;
-select.appendChild(opt);
+if(owner===-1||owner===index||(owner>=0&&squads[owner].status==='home')){
+let o=document.createElement('option');o.value=h.id;o.textContent=h.name;select.append(o);
 }
 });
+select.value=s.heroes[slot]||'';
+select.disabled=s.status==='attack';
 select.onchange=()=>assignHero(index,slot,select.value);
-row.appendChild(select);
-}else{
-let note=document.createElement('span');
-note.className='muted';
-note.textContent=lang==='ar'?'لا يمكن تغيير الأبطال أثناء الهجوم':'Cannot change heroes during attack';
-row.appendChild(note);
+let number=document.createElement('span');number.className='muted';number.textContent=tr('slot')+' '+(slot+1);
+row.append(number,select);box.append(row);
 }
-box.appendChild(row);
-}
-
-let controls=document.createElement('div');
-controls.className='row';
+let controls=document.createElement('div');controls.className='row';
+let action=document.createElement('button');action.className='action';
+action.textContent=s.status==='attack'?tr('returnHome'):tr('send');
+action.onclick=()=>{
 if(s.status==='home'){
-let missionSelect=document.createElement('select');
-missionSelect.className='fieldselect';
-missionSelect.innerHTML=lang==='ar'
-?'<option value="">اختر نوع المهمة</option><option value="هجوم">هجوم</option><option value="دفاع">دفاع</option><option value="مهمة أخرى">مهمة أخرى</option>'
-:'<option value="">Choose mission</option><option value="Attack">Attack</option><option value="Defense">Defense</option><option value="Other">Other</option>';
-missionSelect.value=s.mission;
-missionSelect.onchange=()=>{
-s.mission=missionSelect.value;
-saveSquads();
-renderSquads();
+if(!s.heroes.some(Boolean)){alert(tr('noHeroes'));return}
+s.status='attack';logEvent('squadSent',{actor:'User',name:squadName(index),mission:s.mission});
+}else{s.status='home';logEvent('squadReturned',{actor:'User',name:squadName(index)})}
+saveSquads();renderSquads();renderHeroes();renderPerformance();
 };
-let send=document.createElement('button');
-send.className='action';
-send.textContent=lang==='ar'?'إرسال الفريق للهجوم':'Send squad to attack';
-send.onclick=()=>{
-if(!s.heroes.some(Boolean)){
-alert(lang==='ar'?'أضف أبطالاً للفريق أولاً.':'Add heroes to this squad first.');
-return;
-}
-s.status='attack';
-s.mission=lang==='ar'?'هجوم':'Attack';
-saveSquads();
-renderSquads();
-renderHeroes();
-};
-controls.append(missionSelect,send);
-}else{
-let back=document.createElement('button');
-back.className='action';
-back.textContent=lang==='ar'?'عودة الفريق إلى القلعة':'Return squad to castle';
-back.onclick=()=>{
-s.status='home';
-s.mission='';
-saveSquads();
-renderSquads();
-renderHeroes();
-};
-controls.appendChild(back);
-}
-box.appendChild(controls);
-area.appendChild(box);
+controls.append(action);box.append(controls);area.append(box);
 });
-let locked=document.createElement('div');
-locked.className='squad locked';
-locked.innerHTML='<strong>🔒 '+(lang==='ar'?'الفريق الرابع':'Squad 4')+'</strong><p class="muted">'+(lang==='ar'?'مقفل — يتطلب فتحه من داخل اللعبة.':'Locked — must be unlocked in the game.')+'</p>';
-area.appendChild(locked);
+let locked=document.createElement('div');locked.className='squad';locked.style.opacity='.65';
+locked.textContent='🔒 '+(lang==='ar'?'الفريق الرابع - يتطلب شراء داخل اللعبة':lang==='tr'?'4. takım - oyun içi satın alma gerekir':'Squad 4 - requires in-game purchase');
+area.append(locked);
 }
 
-function assignHero(targetSquad,slot,heroId){
-let squad=squads[targetSquad];
-if(squad.status!=='home'){
-alert(lang==='ar'?'الفريق في مهمة ولا يمكن تعديل تشكيلته.':'Squad is on a mission.');
-renderSquads();
-return;
-}
-if(heroId){
-let owner=assignedSquad(heroId);
-if(owner>=0&&owner!==targetSquad&&squads[owner].status!=='home'){
-alert(lang==='ar'?'لا يمكن نقل البطل؛ فريقه في هجوم.':'Cannot move hero; their squad is attacking.');
-renderSquads();
-return;
-}
-if(owner>=0&&owner!==targetSquad){
-squads[owner].heroes=squads[owner].heroes.map(id=>id===heroId?null:id);
-}
-}
-squad.heroes[slot]=heroId||null;
-saveSquads();
-renderSquads();
-renderHeroes();
-}
-
-/* نظام الإنجازات اليومية والأسبوعية */
 function addTask(){
-let name=document.getElementById('taskName').value.trim();
-if(!name){
-alert(lang==='ar'?'اكتب اسم المهمة أولاً.':'Enter a task name first.');
-return;
-}
-let status=document.getElementById('taskStatus').value;
-let now=new Date();
-let task={
-id:makeId(),
-name:name,
-source:document.getElementById('taskSource').value,
-status:status,
-notes:document.getElementById('taskNotes').value.trim(),
-createdAt:now.toISOString(),
-createdDate:localDate(now),
-updatedAt:now.toISOString(),
-completedAt:status==='done'?now.toISOString():null
-};
-tasks.unshift(task);
-saveTasks();
-document.getElementById('taskName').value='';
-document.getElementById('taskNotes').value='';
-document.getElementById('taskStatus').value='todo';
+let name=document.getElementById('taskName').value.trim();if(!name){alert(tr('noName'));return}
+let now=Date.now();let task={id:makeId(),name,source:document.getElementById('taskSource').value,status:document.getElementById('taskStatus').value,notes:document.getElementById('taskNotes').value.trim(),createdDate:localDate(new Date(now)),createdAt:now,updatedAt:now};
+tasks.push(task);saveTasks();
+logEvent('taskCreated',{actor:task.source,name:task.name,status:task.status,notes:task.notes});
+document.getElementById('taskName').value='';document.getElementById('taskNotes').value='';
 renderPerformance();
 }
-
 function updateTask(id,newStatus){
-let task=tasks.find(t=>t.id===id);
-if(!task)return;
-let now=new Date();
-task.status=newStatus;
-task.updatedAt=now.toISOString();
-if(newStatus==='done'){
-if(!task.completedAt)task.completedAt=now.toISOString();
-}else{
-task.completedAt=null;
-}
-saveTasks();
+let task=tasks.find(t=>t.id===id);if(!task)return;
+let old=task.status;if(old===newStatus)return;
+task.status=newStatus;task.updatedAt=Date.now();saveTasks();
+logEvent('taskChanged',{actor:task.source,name:task.name,from:old,to:newStatus});
 renderPerformance();
 }
-
-function deleteTask(id){
-if(!confirm(lang==='ar'?'هل تريد حذف هذه المهمة من السجل؟':'Delete this task from the log?'))return;
-tasks=tasks.filter(t=>t.id!==id);
-saveTasks();
-renderPerformance();
-}
-
-function taskStatusLabel(status){
-let ar=lang==='ar';
-let map={
-todo:ar?'لم تبدأ':'Not started',
-doing:ar?'قيد التنفيذ':'In progress',
-done:ar?'مكتملة':'Completed',
-blocked:ar?'متعذرة':'Blocked'
-};
-return map[status]||status;
-}
-function taskBadge(status){
-return status==='done'?'good':status==='blocked'?'bad':status==='doing'?'warn':'neutral';
-}
-function sourceLabel(source){
-return source==='Sam'?'Sam':(lang==='ar'?'أنا':'Me');
-}
-
-function getRangeTasks(mode){
-let today=localDate();
-let start=mode==='daily'?today:weekStart();
-let end=today;
-return tasks.filter(t=>{
-let date=t.createdDate||localDate(new Date(t.createdAt));
-return date>=start&&date<=end;
-});
-}
-
-function renderTaskCard(task){
-let div=document.createElement('div');
-div.className='task';
-let title=document.createElement('strong');
-title.textContent=task.name;
-let meta=document.createElement('p');
-meta.textContent=(lang==='ar'?'المنفذ: ':'By: ')+sourceLabel(task.source)+' · '+taskStatusLabel(task.status);
-let note=document.createElement('p');
-note.textContent=task.notes||'';
-let date=document.createElement('small');
-date.textContent=(lang==='ar'?'تاريخ التسجيل: ':'Created: ')+dateLabel(task.createdDate||localDate(new Date(task.createdAt)));
-let badge=document.createElement('span');
-badge.className='badge '+taskBadge(task.status);
-badge.textContent=taskStatusLabel(task.status);
-div.append(title,badge,meta,note,date);
-
-let controls=document.createElement('div');
-controls.className='row';
-let select=document.createElement('select');
-select.className='fieldselect';
-[
-['todo',lang==='ar'?'لم تبدأ':'Not started'],
-['doing',lang==='ar'?'قيد التنفيذ':'In progress'],
-['done',lang==='ar'?'مكتملة':'Completed'],
-['blocked',lang==='ar'?'متعذرة':'Blocked']
-].forEach(item=>{
-let opt=document.createElement('option');
-opt.value=item[0];opt.textContent=item[1];
-if(task.status===item[0])opt.selected=true;
-select.appendChild(opt);
-});
-select.onchange=()=>updateTask(task.id,select.value);
-let del=document.createElement('button');
-del.className='danger';
-del.textContent=lang==='ar'?'حذف':'Delete';
-del.onclick=()=>deleteTask(task.id);
-controls.append(select,del);
-div.appendChild(controls);
-return div;
-}
-
-function showHistory(mode){
-historyMode=mode;
-renderPerformance();
-}
-
+function statusText(s){return tr(s==='done'?'completed':s==='doing'?'inProgress':s==='blocked'?'blocked':'todo')}
 function renderPerformance(){
-let status=document.getElementById('workStatus');
-if(!status)return;
-status.value=getWorkStatus();
-
-let total=tasks.length;
-let completed=tasks.filter(t=>t.status==='done').length;
-let doing=tasks.filter(t=>t.status==='doing').length;
-let blocked=tasks.filter(t=>t.status==='blocked').length;
-let percent=total?Math.round(completed/total*100):0;
-
-document.getElementById('completedCount').textContent=completed;
+let status=document.getElementById('workStatus');if(status)status.value=getWorkStatus();
+let done=tasks.filter(t=>t.status==='done').length,doing=tasks.filter(t=>t.status==='doing').length,blocked=tasks.filter(t=>t.status==='blocked').length;
+document.getElementById('completedCount').textContent=done;
 document.getElementById('progressCount').textContent=doing;
 document.getElementById('blockedCount').textContent=blocked;
-document.getElementById('totalCount').textContent=total;
-document.getElementById('progressBar').style.width=percent+'%';
-document.getElementById('rateText').textContent=percent+'% '+(lang==='ar'?'من المهام المسجلة مكتملة':'of recorded tasks completed');
-
-let daily=document.getElementById('dailyTab');
-let weekly=document.getElementById('weeklyTab');
-daily.classList.toggle('active',historyMode==='daily');
-weekly.classList.toggle('active',historyMode==='weekly');
-
-let selected=getRangeTasks(historyMode);
-let start=historyMode==='daily'?localDate():weekStart();
-let heading=historyMode==='daily'
-?(lang==='ar'?'سجل يوم ':'Daily log ')+dateLabel(start)
-:(lang==='ar'?'السجل الأسبوعي من ':'Weekly log from ')+dateLabel(start)+' '+(lang==='ar'?'حتى اليوم':'to today');
-
-document.getElementById('historyHeading').textContent=heading;
-
-let done=selected.filter(t=>t.status==='done').length;
-let inProgress=selected.filter(t=>t.status==='doing').length;
-let stuck=selected.filter(t=>t.status==='blocked').length;
-let summary=document.getElementById('historyStats');
-summary.innerHTML='';
-let line=document.createElement('p');
-line.className='muted';
-line.textContent=(lang==='ar'?'المهام المسجلة: ':'Recorded tasks: ')+selected.length+
-' · '+(lang==='ar'?'مكتملة: ':'Completed: ')+done+
-' · '+(lang==='ar'?'قيد التنفيذ: ':'In progress: ')+inProgress+
-' · '+(lang==='ar'?'متعذرة: ':'Blocked: ')+stuck;
-summary.appendChild(line);
-
-let list=document.getElementById('taskHistory');
-list.innerHTML='';
-if(!selected.length){
-list.innerHTML='<p class="muted">'+(lang==='ar'?'لا توجد مهام مسجلة في هذه الفترة بعد.':'No tasks recorded for this period yet.')+'</p>';
-}else{
-selected.forEach(task=>list.appendChild(renderTaskCard(task)));
+document.getElementById('totalCount').textContent=tasks.length;
+let rate=tasks.length?Math.round(done/tasks.length*100):0;
+document.getElementById('progressBar').style.width=rate+'%';
+document.getElementById('rateText').textContent=rate+'%';
+renderHistory();
 }
+function showHistory(mode){
+historyMode=mode;
+document.getElementById('dailyTab').classList.toggle('active',mode==='daily');
+document.getElementById('weeklyTab').classList.toggle('active',mode==='weekly');
+renderHistory();
 }
-
-function exportData(){
-let backup={
-app:'Sam Game Agent',
-game:currentGame,
-heroes:heroes,
-squads:squads,
-tasks:tasks,
-workStatus:getWorkStatus(),
-exportDate:new Date().toISOString()
-};
-let blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
-let a=document.createElement('a');
-let url=URL.createObjectURL(blob);
-a.href=url;
-a.download='Sam-Backup-'+currentGame.replace(/\s+/g,'-')+'.json';
-a.click();
-setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-
-function toggleLanguage(){
-lang=lang==='ar'?'en':'ar';
-localStorage.setItem('samLang',lang);
-applyLanguage();
-}
-
-function applyLanguage(){
-let ar=lang==='ar';
-document.documentElement.lang=lang;
-document.documentElement.dir=ar?'rtl':'ltr';
-document.getElementById('langBtn').textContent=ar?'English':'العربية';
-
-let words=ar?{
-subtitle:'مساعدك الذكي للألعاب الاستراتيجية',
-welcomeTitle:'مرحباً بك في عالمك الاستراتيجي',
-welcomeText:'منصة واحدة لتنظيم أبطالك، تطوير تشكيلاتك، متابعة التحديثات، وتحسين خططك في ألعابك المفضلة.',
-c1:'الأبطال',d1:'إدارة وتطوير الأبطال',
-c2:'التشكيلات',d2:'إدارة الفرق والأبطال',
-c3:'قارئ الصور',d3:'إضافة معلومات من الصور',
-c4:'التحديثات والمهام',d4:'فهم التحديثات وتنظيم المهام',
-c5:'بياناتي',d5:'بياناتك المحفوظة',
-c6:'المساعد الاستراتيجي',d6:'خطط ونصائح ذكية',
-c7:'إنجازاتي اليومية والأسبوعية',d7:'متابعة أداء Sam وسجل الإنجازات',
-heroTitle:'إدارة الأبطال',
-heroDesc:'أضف أبطالك وسجّل مستوياتهم ونجومهم. تُحفظ البيانات على هذا الجهاز.',
-nameLabel:'اسم البطل',rarityLabel:'الندرة',levelLabel:'المستوى',starsLabel:'النجوم',typeLabel:'الفئة',addHeroBtn:'حفظ البطل',
-formationTitle:'SMART SQUAD MANAGER',
-formationText:'إدارة فرقك وتوزيع الأبطال ومتابعة حالة كل فرقة.',
-squadRules:'لديك 3 فرق مجانية، كل فريق يتكون من 5 أبطال. الفريق الرابع مقفل.',
-performanceIntro:'لوحة متابعة إنجازات Sam والعمل اليومي. تُسجل الإنجازات هنا يدوياً في هذه النسخة.',
-workStatusLabel:'حالة عمل Sam',
-workStatusNote:'هذه الحالة تسجل ما تحدده أنت، ولا تعني أن Sam ينفذ مهام اللعبة تلقائياً.',
-completedLabel:'مهام مكتملة',progressLabel:'قيد التنفيذ',blockedLabel:'متعذرة',totalLabel:'إجمالي المهام',
-rateLabel:'نسبة الإنجاز',addTaskTitle:'تسجيل مهمة جديدة',taskNameLabel:'اسم المهمة',taskSourceLabel:'من نفذ المهمة؟',
-taskStatusLabel:'حالة المهمة',taskNotesLabel:'ملاحظات (اختياري)',addTaskBtn:'حفظ المهمة',historyTitle:'سجل الإنجازات',
-dailyTab:'يومي',weeklyTab:'أسبوعي',
-readerTitle:'قارئ الصور',
-readerText:'ستتم إضافة إمكانية قراءة صور الأبطال وبيانات اللعبة في مرحلة لاحقة. حالياً يمكنك إدخال بيانات الأبطال يدوياً من قسم الأبطال.',
-updatesTitle:'التحديثات والمهام',
-updatesText:'سيكون هذا القسم مخصصاً لمتابعة تحديثات الألعاب وشرح المهام الجديدة وتحويلها إلى خطوات عملية. يحتاج جلب التحديثات إلى اتصال بالإنترنت.',
-dataTitle:'بياناتي',
-dataText:'بيانات الأبطال والتشكيلات والإنجازات محفوظة محلياً على هذا الجهاز.',
-exportBtn:'تصدير نسخة احتياطية',
-assistantTitle:'المساعد الاستراتيجي',
-assistantText:'هدفنا بناء مساعد يحلل بياناتك، يقترح أفضل التشكيلات، ويساعدك على ترتيب أولويات التطوير.'
-}:{
-subtitle:'Your Smart Strategy Gaming Assistant',
-welcomeTitle:'Welcome to Your Strategy World',
-welcomeText:'One platform to organize heroes, build formations, follow updates and improve your plans across your favorite games.',
-c1:'Heroes',d1:'Manage and upgrade heroes',
-c2:'Formations',d2:'Manage squads and heroes',
-c3:'Image Reader',d3:'Add information from images',
-c4:'Updates & Missions',d4:'Understand updates and organize tasks',
-c5:'My Data',d5:'Your saved data',
-c6:'Strategy Assistant',d6:'Smart plans and tips',
-c7:'Daily & Weekly Performance',d7:'Track Sam performance and achievements',
-heroTitle:'Hero Management',
-heroDesc:'Add heroes and record their levels and stars. Data is saved on this device.',
-nameLabel:'Hero name',rarityLabel:'Rarity',levelLabel:'Level',starsLabel:'Stars',typeLabel:'Faction',addHeroBtn:'Save Hero',
-formationTitle:'SMART SQUAD MANAGER',
-formationText:'Manage squads, assign heroes and track each squad status.',
-squadRules:'You have 3 free squads, each with 5 hero slots. Squad 4 is locked.',
-performanceIntro:'Track Sam and daily work. Tasks are manually recorded in this version.',
-workStatusLabel:'Sam work status',
-workStatusNote:'This status is set by you. It does not mean Sam is automatically performing game tasks.',
-completedLabel:'Completed',progressLabel:'In progress',blockedLabel:'Blocked',totalLabel:'Total tasks',
-rateLabel:'Completion rate',addTaskTitle:'Add a new task',taskNameLabel:'Task name',taskSourceLabel:'Who completed it?',
-taskStatusLabel:'Task status',taskNotesLabel:'Notes (optional)',addTaskBtn:'Save task',historyTitle:'Achievement history',
-dailyTab:'Daily',weeklyTab:'Weekly',
-readerTitle:'Image Reader',
-readerText:'Image recognition for heroes and game data will be added in a later stage. For now, enter hero details manually.',
-updatesTitle:'Updates & Missions',
-updatesText:'Follow game updates and understand new missions. Internet is required to fetch updates.',
-dataTitle:'My Data',
-dataText:'Hero, squad and achievement data is stored locally on this device.',
-exportBtn:'Export Backup',
-assistantTitle:'Strategy Assistant',
-assistantText:'Our goal is to build an assistant that analyzes your data, suggests formations and helps prioritize upgrades.'
-};
-
-Object.keys(words).forEach(id=>{
-let el=document.getElementById(id);
-if(el)el.textContent=words[id];
+function renderHistory(){
+let now=new Date(),today=localDate(now),start=weekStart(now);
+let selected=historyMode==='daily'?events.filter(e=>e.date===today):events.filter(e=>e.date>=start&&e.date<=today);
+document.getElementById('historyHeading').textContent=historyMode==='daily'?tr('daySummary')+' · '+dateLabel(today):tr('weekSummary')+' · '+dateLabel(start)+' - '+dateLabel(today);
+let days=new Set(selected.map(e=>e.date)).size;
+document.getElementById('historyStats').innerHTML='<div class="stats"><div class="stat"><b>'+selected.length+'</b><span>'+tr('taskCount')+'</span></div><div class="stat"><b>'+days+'</b><span>'+tr('days')+'</span></div></div>';
+let area=document.getElementById('taskHistory');area.innerHTML='';
+if(!selected.length){area.textContent=tr('noTasks');return}
+selected.sort((a,b)=>b.timestamp-a.timestamp);
+selected.forEach(e=>{
+let box=document.createElement('div');box.className='event';
+let title=document.createElement('strong');
+let d=e.details||{};
+let eventTitle=e.type==='taskCreated'?tr('created'):e.type==='taskChanged'?tr('changed'):e.type==='workChanged'?tr('workChanged'):e.type==='squadSent'?(lang==='ar'?'إرسال فريق':lang==='tr'?'Takım gönderildi':'Squad sent'):e.type==='squadReturned'?(lang==='ar'?'عودة فريق':lang==='tr'?'Takım döndü':'Squad returned'):e.type;
+title.textContent=eventTitle;
+let detail=document.createElement('p');detail.className='muted';
+let actor=d.actor==='Sam'?'Sam':tr('me');
+let content=(d.name||'')+' · '+tr('actor')+': '+actor;
+if(d.status)content+=' · '+tr('status')+': '+statusText(d.status);
+if(d.from!==undefined)content+=' · '+tr('from')+': '+d.from+' · '+tr('to')+': '+d.to;
+if(d.mission)content+=' · '+tr('mission')+': '+d.mission;
+detail.textContent=content;
+let small=document.createElement('small');small.textContent=dateLabel(e.date)+' · '+timeLabel(e.timestamp);
+box.append(title,detail,small);area.append(box);
 });
-
-document.getElementById('taskSource').options[0].text=ar?'Sam':'Sam';
-document.getElementById('taskSource').options[1].text=ar?'أنا':'Me';
-document.getElementById('workStatus').options[0].text=ar?'متوقف / لا يعمل':'Idle / Not working';
-document.getElementById('workStatus').options[1].text=ar?'يعمل':'Working';
-document.getElementById('workStatus').options[2].text=ar?'متوقف مؤقتاً':'Paused';
-document.getElementById('workStatus').options[3].text=ar?'يحتاج تدخلك':'Needs your attention';
-
-renderHeroes();
-renderSquads();
-renderPerformance();
 }
-
-/* تشغيل التطبيق */
-document.getElementById('gameSelect').value=currentGame;
+function exportData(){
+let backup={app:'Sam Game Agent',version:2,game:currentGame,language:lang,exportedAt:new Date().toISOString(),heroes,squads,tasks,events,workStatus:getWorkStatus()};
+let blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
+let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='Sam-Backup-'+currentGame.replace(/\s/g,'-')+'.json';a.click();URL.revokeObjectURL(url);
+}
 applyLanguage();
+renderAll();
 </script>
 </body>
 </html>
