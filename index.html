@@ -4,106 +4,321 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101827">
-<title>الإدريسي | Al-Idrisi</title>
+<meta name="theme-color" content="#101a19">
+<title>الإدريسي | AL-Idrisi</title>
 <style>
-*{box-sizing:border-box}
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:#101827;
-color:white;
-min-height:100vh
+:root {
+  --bg:#101a19;
+  --panel:#192725;
+  --panel2:#20332f;
+  --green:#65d6ad;
+  --text:#f0f7f4;
+  --muted:#a5b8b1;
+  --border:#30443e;
 }
-header{
-padding:20px;
-background:#182438;
-border-bottom:1px solid #34445d;
-display:flex;
-justify-content:space-between;
-align-items:center
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,Tahoma,sans-serif;
 }
-.logo{font-size:24px;font-weight:bold;color:#62d6a5}
-button{
-border:1px solid #62d6a5;
-background:transparent;
-color:#62d6a5;
-padding:10px 15px;
-border-radius:9px;
-font-size:15px
+header {
+  padding:22px 18px;
+  background:linear-gradient(135deg,#1c3931,#142421);
+  border-bottom:1px solid var(--border);
 }
-main{max-width:700px;margin:auto;padding:25px 18px}
-.welcome{
-text-align:center;
-padding:35px 15px;
-background:#1b2a40;
-border-radius:18px;
-border:1px solid #34445d
+.top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
 }
-h1{font-size:28px}
-.welcome p{color:#bdc9d9;line-height:1.9}
-.status{
-margin-top:25px;
-padding:16px;
-background:#182438;
-border-radius:12px;
-color:#62d6a5;
-text-align:center
+.logo {font-size:27px;font-weight:bold;color:var(--green)}
+.sub {color:var(--muted);font-size:13px;margin-top:7px}
+button,select {
+  font:inherit;
+  cursor:pointer;
 }
-footer{text-align:center;padding:25px;color:#8c9bb0}
+.lang {
+  background:var(--panel2);
+  border:1px solid var(--border);
+  color:var(--green);
+  padding:9px 13px;
+  border-radius:10px;
+}
+main {max-width:900px;margin:auto;padding:18px}
+.welcome {
+  padding:20px;
+  border-radius:17px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  margin-bottom:20px;
+}
+.welcome h2 {margin:0 0 9px;color:var(--green)}
+.welcome p {color:var(--muted);line-height:1.8;margin:0}
+.section-title {font-size:18px;margin:24px 0 13px}
+.game-box {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:16px;
+}
+select {
+  width:100%;
+  padding:13px;
+  margin-top:10px;
+  border-radius:10px;
+  background:var(--panel2);
+  color:var(--text);
+  border:1px solid var(--border);
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:17px 14px;
+  min-height:125px;
+  text-align:right;
+  color:var(--text);
+  transition:.2s;
+}
+.card:active {transform:scale(.98)}
+.card .emoji {font-size:27px}
+.card h3 {font-size:16px;margin:10px 0 6px}
+.card p {font-size:12px;color:var(--muted);line-height:1.6;margin:0}
+.card.active {border-color:var(--green)}
+.panel {
+  display:none;
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:20px;
+  border-radius:15px;
+  margin-top:18px;
+}
+.panel.show {display:block}
+.panel h2 {color:var(--green);margin-top:0}
+.panel p {color:var(--muted);line-height:1.8}
+.action {
+  background:var(--green);
+  color:#10221c;
+  border:0;
+  padding:11px 16px;
+  border-radius:10px;
+  font-weight:bold;
+  margin-top:8px;
+}
+footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  padding:30px 10px;
+}
+@media(max-width:420px) {
+  main {padding:13px}
+  .grid {gap:9px}
+  .card {padding:13px 10px}
+}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">AL-IDRISI</div>
-<button id="languageButton" onclick="changeLanguage()">English</button>
+  <div class="top">
+    <div>
+      <div class="logo">⚔️ الإدريسي</div>
+      <div class="sub" data-ar="مساعدك الذكي لألعاب الاستراتيجية"
+           data-en="Your smart strategy gaming assistant">
+        مساعدك الذكي لألعاب الاستراتيجية
+      </div>
+    </div>
+    <button class="lang" onclick="changeLanguage()">English</button>
+  </div>
 </header>
 
 <main>
-<section class="welcome">
-<h1 id="title">مرحباً بك في الإدريسي</h1>
-<p id="description">
-منصتك المساعدة لألعاب الاستراتيجية.
-نعمل على بناء أدوات ذكية لتطوير تجربتك.
-</p>
-</section>
+  <section class="welcome">
+    <h2 data-ar="مرحباً بك في الإدريسي"
+        data-en="Welcome to AL-Idrisi">مرحباً بك في الإدريسي</h2>
+    <p data-ar="منصة واحدة تجمع أدواتك ومعلوماتك ومساعدك الاستراتيجي في مكان واحد."
+       data-en="One platform bringing your tools, information and strategy assistant together.">
+       منصة واحدة تجمع أدواتك ومعلوماتك ومساعدك الاستراتيجي في مكان واحد.
+    </p>
+  </section>
 
-<div class="status" id="status">
-🚀 الإصدار الأول قيد البناء
-</div>
+  <h3 class="section-title" data-ar="🎮 اختر لعبتك" data-en="🎮 Choose your game">
+    🎮 اختر لعبتك
+  </h3>
+  <div class="game-box">
+    <label data-ar="اللعبة الحالية" data-en="Current game">اللعبة الحالية</label>
+    <select id="gameSelect" onchange="saveGame()">
+      <option value="Wolf War">Wolf War</option>
+      <option value="Game 2">لعبة استراتيجية أخرى</option>
+      <option value="Game 3">لعبة أخرى</option>
+    </select>
+  </div>
+
+  <h3 class="section-title" data-ar="🧭 أقسام الإدريسي" data-en="🧭 AL-Idrisi tools">
+    🧭 أقسام الإدريسي
+  </h3>
+
+  <div class="grid">
+    <button class="card" onclick="openPanel('heroes')">
+      <div class="emoji">🦸</div>
+      <h3 data-ar="الأبطال والتشكيلات" data-en="Heroes & Formations">الأبطال والتشكيلات</h3>
+      <p data-ar="إدارة الأبطال والمستويات والنجوم والقوة"
+         data-en="Manage heroes, levels, stars and power">
+         إدارة الأبطال والمستويات والنجوم والقوة
+      </p>
+    </button>
+
+    <button class="card" onclick="openPanel('images')">
+      <div class="emoji">📷</div>
+      <h3 data-ar="قارئ الصور" data-en="Image Reader">قارئ الصور</h3>
+      <p data-ar="استخراج معلومات اللعبة من الصور أو إدخالها يدوياً"
+         data-en="Extract game information from screenshots or enter it manually">
+         استخراج معلومات اللعبة من الصور أو إدخالها يدوياً
+      </p>
+    </button>
+
+    <button class="card" onclick="openPanel('updates')">
+      <div class="emoji">📰</div>
+      <h3 data-ar="التحديثات والمهام" data-en="Updates & Missions">التحديثات والمهام</h3>
+      <p data-ar="قراءة التحديثات وتحويل المهام إلى خطط"
+         data-en="Read updates and turn missions into plans">
+         قراءة التحديثات وتحويل المهام إلى خطط
+      </p>
+    </button>
+
+    <button class="card" onclick="openPanel('storage')">
+      <div class="emoji">💾</div>
+      <h3 data-ar="بياناتي" data-en="My Data">بياناتي</h3>
+      <p data-ar="إدارة بياناتك وحفظها على جهازك"
+         data-en="Manage and save your data on your device">
+         إدارة بياناتك وحفظها على جهازك
+      </p>
+    </button>
+
+    <button class="card" onclick="openPanel('strategy')">
+      <div class="emoji">🧠</div>
+      <h3 data-ar="المساعد الاستراتيجي" data-en="Strategy Assistant">المساعد الاستراتيجي</h3>
+      <p data-ar="أدوات التخطيط والتحليل والمقارنة"
+         data-en="Planning, analysis and comparison tools">
+         أدوات التخطيط والتحليل والمقارنة
+      </p>
+    </button>
+
+    <button class="card" onclick="openPanel('manual')">
+      <div class="emoji">✍️</div>
+      <h3 data-ar="إدخال يدوي" data-en="Manual Entry">إدخال يدوي</h3>
+      <p data-ar="إضافة معلومات اللعبة بنفسك"
+         data-en="Add your game information yourself">
+         إضافة معلومات اللعبة بنفسك
+      </p>
+    </button>
+  </div>
+
+  <section id="heroes" class="panel">
+    <h2 data-ar="🦸 الأبطال والتشكيلات" data-en="🦸 Heroes & Formations">🦸 الأبطال والتشكيلات</h2>
+    <p data-ar="هنا سنبني نظام تسجيل الأبطال ومستوياتهم ونجومهم ومهاراتهم، ثم مقارنة التشكيلات."
+       data-en="Here we will build hero profiles, levels, stars, skills and formation comparisons.">
+       هنا سنبني نظام تسجيل الأبطال ومستوياتهم ونجومهم ومهاراتهم، ثم مقارنة التشكيلات.
+    </p>
+  </section>
+
+  <section id="images" class="panel">
+    <h2 data-ar="📷 قارئ الصور" data-en="📷 Image Reader">📷 قارئ الصور</h2>
+    <p data-ar="سنضيف هنا رفع صور اللعبة وتحليلها واستخراج البيانات تلقائياً مع إمكانية تصحيح النتائج."
+       data-en="We will add screenshot upload, analysis and automatic data extraction with result correction.">
+       سنضيف هنا رفع صور اللعبة وتحليلها واستخراج البيانات تلقائياً مع إمكانية تصحيح النتائج.
+    </p>
+  </section>
+
+  <section id="updates" class="panel">
+    <h2 data-ar="📰 التحديثات والمهام" data-en="📰 Updates & Missions">📰 التحديثات والمهام</h2>
+    <p data-ar="سنضيف متابعة المصادر الرسمية وشرح التحديثات والفعاليات الجديدة وترتيب مهامك."
+       data-en="We will track official sources, explain updates and events, and organize your missions.">
+       سنضيف متابعة المصادر الرسمية وشرح التحديثات والفعاليات الجديدة وترتيب مهامك.
+    </p>
+  </section>
+
+  <section id="storage" class="panel">
+    <h2 data-ar="💾 بياناتي" data-en="💾 My Data">💾 بياناتي</h2>
+    <p data-ar="سننشئ قاعدة بيانات محلية لحفظ بياناتك على الهاتف وإتاحتها دون إنترنت."
+       data-en="We will create a local database to keep your information on your phone and available offline.">
+       سننشئ قاعدة بيانات محلية لحفظ بياناتك على الهاتف وإتاحتها دون إنترنت.
+    </p>
+  </section>
+
+  <section id="strategy" class="panel">
+    <h2 data-ar="🧠 المساعد الاستراتيجي" data-en="🧠 Strategy Assistant">🧠 المساعد الاستراتيجي</h2>
+    <p data-ar="سنضيف أدوات التحليل والتخطيط ومقارنة القوة والموارد لمساعدتك في اتخاذ القرارات."
+       data-en="We will add analysis, planning, power and resource comparison tools to help you make decisions.">
+       سنضيف أدوات التحليل والتخطيط ومقارنة القوة والموارد لمساعدتك في اتخاذ القرارات.
+    </p>
+  </section>
+
+  <section id="manual" class="panel">
+    <h2 data-ar="✍️ الإدخال اليدوي" data-en="✍️ Manual Entry">✍️ الإدخال اليدوي</h2>
+    <p data-ar="سنضيف نماذج لإدخال الأبطال والمستويات والقوة والتشكيلات يدوياً."
+       data-en="We will add forms to enter heroes, levels, power and formations manually.">
+       سنضيف نماذج لإدخال الأبطال والمستويات والقوة والتشكيلات يدوياً.
+    </p>
+  </section>
 </main>
 
-<footer id="footer">الإدريسي © 2026</footer>
+<footer>
+  AL-IDRISI © 2026 — <span data-ar="الإصدار الأول قيد التطوير"
+  data-en="First version under development">الإصدار الأول قيد التطوير</span>
+</footer>
 
 <script>
-let currentLanguage="ar";
+let language = localStorage.getItem("idrisi-language") || "ar";
 
-function changeLanguage(){
-const isArabic=currentLanguage==="ar";
-currentLanguage=isArabic?"en":"ar";
+function applyLanguage() {
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
 
-document.documentElement.lang=currentLanguage;
-document.documentElement.dir=isArabic?"ltr":"rtl";
+  document.querySelectorAll("[data-ar]").forEach(element => {
+    element.textContent = element.getAttribute("data-" + language);
+  });
 
-document.getElementById("title").textContent=
-isArabic?"Welcome to Al-Idrisi":"مرحباً بك في الإدريسي";
-
-document.getElementById("description").textContent=
-isArabic
-?"Your assistant platform for strategy games. We are building smart tools to improve your gaming experience."
-:"منصتك المساعدة لألعاب الاستراتيجية. نعمل على بناء أدوات ذكية لتطوير تجربتك.";
-
-document.getElementById("status").textContent=
-isArabic?"🚀 First version is under development":"🚀 الإصدار الأول قيد البناء";
-
-document.getElementById("footer").textContent=
-isArabic?"Al-Idrisi © 2026":"الإدريسي © 2026";
-
-document.getElementById("languageButton").textContent=
-isArabic?"العربية":"English";
+  document.querySelector(".lang").textContent =
+    language === "ar" ? "English" : "العربية";
 }
-</script>
 
+function changeLanguage() {
+  language = language === "ar" ? "en" : "ar";
+  localStorage.setItem("idrisi-language", language);
+  applyLanguage();
+}
+
+function openPanel(id) {
+  document.querySelectorAll(".panel").forEach(panel => {
+    panel.classList.remove("show");
+  });
+  document.getElementById(id).classList.add("show");
+  document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+function saveGame() {
+  localStorage.setItem(
+    "idrisi-game",
+    document.getElementById("gameSelect").value
+  );
+}
+
+const savedGame = localStorage.getItem("idrisi-game");
+if (savedGame) {
+  document.getElementById("gameSelect").value = savedGame;
+}
+
+applyLanguage();
+</script>
 </body>
 </html>
