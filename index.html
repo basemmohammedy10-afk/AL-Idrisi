@@ -55,11 +55,9 @@ label{display:block;color:#cbd5e6;font-size:13px;margin-top:7px}
 .tabs button.active{background:#c99b45;color:#17213b}
 .activity{display:inline-flex;align-items:center;gap:5px;margin:7px 10px 7px 0;font-size:13px}
 .activity input{width:auto;margin:0}
-.flag{display:inline-block;width:25px;height:17px;vertical-align:middle;position:relative;margin-inline-end:5px;border:1px solid #ffffff55;overflow:hidden}
-.flag i{display:block;height:33.33%}
-.flag .r{background:#d62929}.flag .w{background:white}.flag .k{background:#111}
-.flag:before{content:"";position:absolute;left:0;top:0;width:0;height:0;border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:12px solid #1683c4;z-index:2}
-.flag:after{content:"★";position:absolute;left:1px;top:2px;font-size:7px;color:#d62929;z-index:3}
+.day-group{border:1px solid #52668b;border-radius:12px;padding:10px;margin:12px 0;background:#111e37}
+.day-group h4{color:var(--gold);margin:3px 0 8px}
+.language-note{font-size:11px;color:#aab5ca;text-align:center;padding:0 12px}
 footer{text-align:center;color:#8997b0;padding:25px 10px;font-size:12px}
 hr{border:0;border-top:1px solid #52668b55;margin:16px 0}
 @media(max-width:420px){.logo{font-size:23px}.grid{gap:9px}.card{padding:13px 7px}}
@@ -73,10 +71,73 @@ hr{border:0;border-top:1px solid #52668b55;margin:16px 0}
 </header>
 
 <div class="topbar">
-<select id="language" onchange="changeLanguage()">
-<option value="ar">🇸🇴 العربية</option>
-<option value="en">🇬🇧 English</option>
-<option value="tr">🇹🇷 Türkçe</option>
+<select id="language" onchange="changeLanguage()" aria-label="Language">
+<option value="ar">🇦🇪 العربية</option>
+<option value="en">English</option>
+<option value="tr">Türkçe</option>
+<option value="fr">Français</option>
+<option value="es">Español</option>
+<option value="de">Deutsch</option>
+<option value="it">Italiano</option>
+<option value="pt">Português</option>
+<option value="ru">Русский</option>
+<option value="zh">中文</option>
+<option value="ja">日本語</option>
+<option value="ko">한국어</option>
+<option value="hi">हिन्दी</option>
+<option value="ur">اردو</option>
+<option value="fa">فارسی</option>
+<option value="id">Bahasa Indonesia</option>
+<option value="ms">Bahasa Melayu</option>
+<option value="nl">Nederlands</option>
+<option value="sv">Svenska</option>
+<option value="no">Norsk</option>
+<option value="da">Dansk</option>
+<option value="fi">Suomi</option>
+<option value="pl">Polski</option>
+<option value="uk">Українська</option>
+<option value="el">Ελληνικά</option>
+<option value="he">עברית</option>
+<option value="th">ไทย</option>
+<option value="vi">Tiếng Việt</option>
+<option value="bn">বাংলা</option>
+<option value="sw">Kiswahili</option>
+<option value="ro">Română</option>
+<option value="hu">Magyar</option>
+<option value="cs">Čeština</option>
+<option value="bg">Български</option>
+<option value="sr">Српски</option>
+<option value="hr">Hrvatski</option>
+<option value="sk">Slovenčina</option>
+<option value="ca">Català</option>
+<option value="fil">Filipino</option>
+<option value="af">Afrikaans</option>
+<option value="am">አማርኛ</option>
+<option value="az">Azərbaycanca</option>
+<option value="ka">ქართული</option>
+<option value="ne">नेपाली</option>
+<option value="ta">தமிழ்</option>
+<option value="te">తెలుగు</option>
+<option value="mr">मराठी</option>
+<option value="gu">ગુજરાતી</option>
+<option value="pa">ਪੰਜਾਬੀ</option>
+<option value="ps">پښتو</option>
+<option value="uz">O‘zbekcha</option>
+<option value="kk">Қазақша</option>
+<option value="mn">Монгол</option>
+<option value="my">မြန်မာ</option>
+<option value="km">ខ្មែរ</option>
+<option value="lo">ລາວ</option>
+<option value="si">සිංහල</option>
+<option value="ga">Gaeilge</option>
+<option value="is">Íslenska</option>
+<option value="et">Eesti</option>
+<option value="lv">Latviešu</option>
+<option value="lt">Lietuvių</option>
+<option value="sq">Shqip</option>
+<option value="mk">Македонски</option>
+<option value="bs">Bosanski</option>
+<option value="yi">ייִדיש</option>
 </select>
 <select id="gameSelect" onchange="saveGame()">
 <option value="Wolf War">Wolf War</option>
@@ -84,6 +145,7 @@ hr{border:0;border-top:1px solid #52668b55;margin:16px 0}
 <option value="Game 3">Game 3</option>
 </select>
 </div>
+<div class="language-note" id="languageNote"></div>
 
 <main class="container">
 <section class="welcome">
@@ -216,7 +278,7 @@ todo:"لم تبدأ",notes:"ملاحظات",saveTask:"حفظ المهمة",histo
 readerHelp:"قراءة الصور واستخراج بيانات اللعبة ستضاف في مرحلة لاحقة.",updatesHelp:"متابعة التحديثات والمهام تحتاج إلى إضافة مصادر اتصال بالإنترنت.",
 dataHelp:"بيانات الأبطال والتشكيلات والإنجازات محفوظة محلياً على هذا الجهاز.",export:"تصدير نسخة احتياطية",
 assistantHelp:"سيحلل Sam بياناتك ويقترح خططاً استراتيجية عند تطوير محرك الذكاء.",
-inCastle:"في القلعة",inAttack:"في هجوم",mission:"المهمة",chooseMission:"اختر نوع المهمة",
+inCastle:"في القلعة",inAttack:"في مهمة",mission:"المهمة",chooseMission:"اختر نوع المهمة",
 attack:"هجوم",defense:"دفاع",other:"مهمة أخرى",chooseHero:"اختر بطلاً",empty:"فارغة",slot:"الخانة",
 send:"إرسال الفريق",returnHome:"إعادة الفريق للقلعة",delete:"حذف",notAssigned:"غير مضاف إلى فريق",
 activities:"أنشطة البطل المستقلة عن التشكيلات",gather:"جمع الموارد",caravans:"العربات",event:"الفعالية القتالية",
@@ -225,7 +287,8 @@ noHeroes:"لم تتم إضافة أبطال بعد.",noTasks:"لا توجد أح
 time:"الوقت",actor:"المنفذ",eventName:"الحدث",status:"الحالة",created:"إنشاء مهمة",changed:"تغيير حالة مهمة",
 workChanged:"تغيير حالة عمل Sam",from:"من",to:"إلى",taskCreated:"تم تسجيل المهمة",daySummary:"ملخص اليوم",
 weekSummary:"ملخص الأسبوع",days:"أيام بها أحداث",taskCount:"عدد الأحداث",noName:"اكتب اسم المهمة أولاً",
-exported:"تم تجهيز النسخة الاحتياطية"
+exported:"تم تجهيز النسخة الاحتياطية",squadSent:"إرسال فريق",squadReturned:"عودة فريق",
+dailyBreakdown:"تفصيل الإنجازات حسب اليوم",noEventsDay:"لا توجد أحداث في هذا اليوم"
 },
 en:{
 subtitle:"Your smart strategy gaming assistant",welcomeTitle:"Welcome to your strategy world",welcomeText:"One platform to organize heroes, squads and tasks across your favorite games.",
@@ -245,7 +308,7 @@ todo:"Not started",notes:"Notes",saveTask:"Save task",history:"Event & achieveme
 readerHelp:"Image reading and game data extraction will be added in a later phase.",updatesHelp:"Tracking updates requires online data sources.",
 dataHelp:"Heroes, squads and achievement data are saved locally on this device.",export:"Export backup",
 assistantHelp:"Sam will analyze your data and suggest strategies as the intelligence engine develops.",
-inCastle:"In castle",inAttack:"In attack",mission:"Mission",chooseMission:"Choose mission",
+inCastle:"In castle",inAttack:"On mission",mission:"Mission",chooseMission:"Choose mission",
 attack:"Attack",defense:"Defense",other:"Other",chooseHero:"Choose hero",empty:"Empty",slot:"Slot",
 send:"Send squad",returnHome:"Return squad",delete:"Delete",notAssigned:"Not assigned to a squad",
 activities:"Hero activities independent from squads",gather:"Resource gathering",caravans:"Caravans",event:"Combat event",
@@ -254,7 +317,8 @@ noHeroes:"No heroes added yet.",noTasks:"No events in this period.",date:"Date",
 time:"Time",actor:"Performed by",eventName:"Event",status:"Status",created:"Task created",changed:"Task status changed",
 workChanged:"Sam work status changed",from:"From",to:"To",taskCreated:"Task saved",daySummary:"Daily summary",
 weekSummary:"Weekly summary",days:"Days with events",taskCount:"Number of events",noName:"Enter a task name first",
-exported:"Backup prepared"
+exported:"Backup prepared",squadSent:"Squad sent",squadReturned:"Squad returned",
+dailyBreakdown:"Daily achievement breakdown",noEventsDay:"No events on this day"
 },
 tr:{
 subtitle:"Strateji oyunları için akıllı yardımcınız",welcomeTitle:"Strateji dünyanıza hoş geldiniz",welcomeText:"Kahramanlarınızı, takımlarınızı ve görevlerinizi tek platformda yönetin.",
@@ -274,7 +338,7 @@ todo:"Başlamadı",notes:"Notlar",saveTask:"Görevi kaydet",history:"Etkinlik ve
 readerHelp:"Görsel okuma daha sonraki bir aşamada eklenecek.",updatesHelp:"Güncellemeleri takip etmek için çevrimiçi kaynaklar gerekir.",
 dataHelp:"Kahramanlar, takımlar ve başarılar bu cihazda saklanır.",export:"Yedek dışa aktar",
 assistantHelp:"Sam, yapay zekâ motoru geliştikçe verilerinizi analiz edip öneriler sunacak.",
-inCastle:"Kalede",inAttack:"Saldırıda",mission:"Görev",chooseMission:"Görev seç",
+inCastle:"Kalede",inAttack:"Görevde",mission:"Görev",chooseMission:"Görev seç",
 attack:"Saldırı",defense:"Savunma",other:"Diğer",chooseHero:"Kahraman seç",empty:"Boş",slot:"Yuva",
 send:"Takımı gönder",returnHome:"Takımı geri çağır",delete:"Sil",notAssigned:"Bir takıma atanmamış",
 activities:"Takımdan bağımsız kahraman etkinlikleri",gather:"Kaynak toplama",caravans:"Kervanlar",event:"Savaş etkinliği",
@@ -283,11 +347,14 @@ noHeroes:"Henüz kahraman eklenmedi.",noTasks:"Bu dönemde etkinlik yok.",date:"
 time:"Saat",actor:"Yapan",eventName:"Etkinlik",status:"Durum",created:"Görev oluşturuldu",changed:"Görev durumu değişti",
 workChanged:"Sam çalışma durumu değişti",from:"Önce",to:"Sonra",taskCreated:"Görev kaydedildi",daySummary:"Günlük özet",
 weekSummary:"Haftalık özet",days:"Etkinlik olan günler",taskCount:"Etkinlik sayısı",noName:"Görev adı girin",
-exported:"Yedek hazırlandı"
+exported:"Yedek hazırlandı",squadSent:"Takım gönderildi",squadReturned:"Takım geri döndü",
+dailyBreakdown:"Günlük başarı dökümü",noEventsDay:"Bu gün etkinlik yok"
 }
 };
 
-let lang=localStorage.getItem('samLang')||'ar';
+const supportedLanguages=['ar','en','tr'];
+let storedLang=localStorage.getItem('samLang')||'ar';
+let lang=document.getElementById('language').querySelector('option[value="'+storedLang+'"]')?storedLang:'ar';
 let currentGame=localStorage.getItem('samGame')||'Wolf War';
 let historyMode='daily';
 
@@ -316,7 +383,12 @@ return [];
 let heroes=loadHeroes();
 function saveHeroes(){localStorage.setItem(heroesKey(),JSON.stringify(heroes))}
 function defaultSquads(){return [0,1,2].map(n=>({name:'Squad '+(n+1),heroes:[null,null,null,null,null],status:'home',mission:''}))}
-function loadSquads(){let s=readArray(squadsKey());if(s.length!==3)return defaultSquads();s.forEach(t=>{if(!Array.isArray(t.heroes))t.heroes=[];while(t.heroes.length<5)t.heroes.push(null);t.heroes=t.heroes.slice(0,5);if(!t.status)t.status='home'});return s}
+function loadSquads(){
+let s=readArray(squadsKey());
+if(s.length!==3)return defaultSquads();
+s.forEach(t=>{if(!Array.isArray(t.heroes))t.heroes=[];while(t.heroes.length<5)t.heroes.push(null);t.heroes=t.heroes.slice(0,5);if(!t.status)t.status='home'});
+return s;
+}
 let squads=loadSquads();
 function saveSquads(){localStorage.setItem(squadsKey(),JSON.stringify(squads))}
 let tasks=readArray(tasksKey());
@@ -357,11 +429,12 @@ renderAll();
 }
 function applyLanguage(){
 document.documentElement.lang=lang;
-document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+document.documentElement.dir=lang==='ar'||lang==='fa'||lang==='ur'||lang==='he'?'rtl':'ltr';
 document.getElementById('language').value=lang;
 document.getElementById('subtitle').textContent=tr('subtitle');
 document.getElementById('welcomeTitle').textContent=tr('welcomeTitle');
 document.getElementById('welcomeText').textContent=tr('welcomeText');
+document.getElementById('languageNote').textContent=supportedLanguages.includes(lang)?'':'This language is listed, but its full interface translation is not available yet. English is shown temporarily.';
 document.querySelectorAll('[data-t]').forEach(el=>{let k=el.getAttribute('data-t');el.textContent=tr(k)});
 document.querySelectorAll('#heroRarity option').forEach((o,i)=>o.textContent=lang==='ar'?['أسطوري','ملحمي','نادر'][i]:lang==='tr'?['Efsanevi','Destansı','Nadir'][i]:['Legendary','Epic','Rare'][i]);
 document.querySelectorAll('#heroType option').forEach((o,i)=>o.textContent=lang==='ar'?['شمسي','قمري','نجمي','غير محدد'][i]:lang==='tr'?['Güneş','Ay','Yıldız','Belirsiz'][i]:['Solar','Lunar','Star','Unspecified'][i]);
@@ -390,14 +463,17 @@ function addHero(){
 let name=document.getElementById('heroName').value.trim();
 if(!name){alert(tr('noName'));return}
 heroes.push({id:makeId(),name,rarity:document.getElementById('heroRarity').value,level:document.getElementById('heroLevel').value||'—',stars:document.getElementById('heroStars').value||'—',type:document.getElementById('heroType').value,activities:[]});
-saveHeroes();['heroName','heroLevel','heroStars'].forEach(id=>document.getElementById(id).value='');renderHeroes();renderSquads();
+saveHeroes();
+['heroName','heroLevel','heroStars'].forEach(id=>document.getElementById(id).value='');
+renderHeroes();renderSquads();
 }
 function assignedSquad(id){return squads.findIndex(s=>s.heroes.includes(id))}
 function renderHeroes(){
 let list=document.getElementById('heroList');list.innerHTML='';
 if(!heroes.length){list.textContent=tr('noHeroes');return}
 heroes.forEach((h,i)=>{
-if(!h.id)h.id=makeId();if(!Array.isArray(h.activities))h.activities=[];
+if(!h.id)h.id=makeId();
+if(!Array.isArray(h.activities))h.activities=[];
 let box=document.createElement('div');box.className='hero';
 let title=document.createElement('strong');title.textContent=h.name;
 let details=document.createElement('p');details.className='muted';details.textContent=h.rarity+' · '+h.type+' · '+tr('level')+': '+h.level+' · '+tr('stars')+': '+h.stars;
@@ -417,12 +493,17 @@ box.append(info,del);list.append(box);
 }
 function squadName(i){return (lang==='ar'?'الفريق ':'Squad ')+(i+1)}
 function assignHero(team,slot,id){
-let old=assignedSquad(id);
-if(old>=0&&old!==team){
-if(squads[old].status!=='home'){alert(tr('removeFirst'));renderSquads();return}
-squads[old].heroes=squads[old].heroes.map(x=>x===id?null:x);
+let existingOwner=assignedSquad(id);
+if(existingOwner>=0&&squads[existingOwner].status!=='home'&&existingOwner!==team){
+alert(tr('removeFirst'));renderSquads();return;
 }
-squads[team].heroes[slot]=id||null;saveSquads();renderSquads();renderHeroes();
+if(id){
+squads.forEach((s,si)=>{
+s.heroes=s.heroes.map((heroId,hi)=>(heroId===id&&(si!==team||hi!==slot))?null:heroId);
+});
+}
+squads[team].heroes[slot]=id||null;
+saveSquads();renderSquads();renderHeroes();
 }
 function renderSquads(){
 let area=document.getElementById('squadArea');if(!area)return;area.innerHTML='';
@@ -503,6 +584,29 @@ document.getElementById('dailyTab').classList.toggle('active',mode==='daily');
 document.getElementById('weeklyTab').classList.toggle('active',mode==='weekly');
 renderHistory();
 }
+function eventTitle(e){
+if(e.type==='taskCreated')return tr('created');
+if(e.type==='taskChanged')return tr('changed');
+if(e.type==='workChanged')return tr('workChanged');
+if(e.type==='squadSent')return tr('squadSent');
+if(e.type==='squadReturned')return tr('squadReturned');
+return e.type;
+}
+function makeEventCard(e){
+let box=document.createElement('div');box.className='event';
+let title=document.createElement('strong');title.textContent=eventTitle(e);
+let detail=document.createElement('p');detail.className='muted';
+let d=e.details||{};
+let actor=d.actor==='Sam'?'Sam':tr('me');
+let content=(d.name||'')+' · '+tr('actor')+': '+actor;
+if(d.status)content+=' · '+tr('status')+': '+statusText(d.status);
+if(d.from!==undefined)content+=' · '+tr('from')+': '+statusText(d.from)+' · '+tr('to')+': '+statusText(d.to);
+if(d.mission)content+=' · '+tr('mission')+': '+d.mission;
+detail.textContent=content;
+let small=document.createElement('small');small.textContent=dateLabel(e.date)+' · '+timeLabel(e.timestamp);
+box.append(title,detail,small);
+return box;
+}
 function renderHistory(){
 let now=new Date(),today=localDate(now),start=weekStart(now);
 let selected=historyMode==='daily'?events.filter(e=>e.date===today):events.filter(e=>e.date>=start&&e.date<=today);
@@ -512,25 +616,23 @@ document.getElementById('historyStats').innerHTML='<div class="stats"><div class
 let area=document.getElementById('taskHistory');area.innerHTML='';
 if(!selected.length){area.textContent=tr('noTasks');return}
 selected.sort((a,b)=>b.timestamp-a.timestamp);
-selected.forEach(e=>{
-let box=document.createElement('div');box.className='event';
-let title=document.createElement('strong');
-let d=e.details||{};
-let eventTitle=e.type==='taskCreated'?tr('created'):e.type==='taskChanged'?tr('changed'):e.type==='workChanged'?tr('workChanged'):e.type==='squadSent'?(lang==='ar'?'إرسال فريق':lang==='tr'?'Takım gönderildi':'Squad sent'):e.type==='squadReturned'?(lang==='ar'?'عودة فريق':lang==='tr'?'Takım döndü':'Squad returned'):e.type;
-title.textContent=eventTitle;
-let detail=document.createElement('p');detail.className='muted';
-let actor=d.actor==='Sam'?'Sam':tr('me');
-let content=(d.name||'')+' · '+tr('actor')+': '+actor;
-if(d.status)content+=' · '+tr('status')+': '+statusText(d.status);
-if(d.from!==undefined)content+=' · '+tr('from')+': '+d.from+' · '+tr('to')+': '+d.to;
-if(d.mission)content+=' · '+tr('mission')+': '+d.mission;
-detail.textContent=content;
-let small=document.createElement('small');small.textContent=dateLabel(e.date)+' · '+timeLabel(e.timestamp);
-box.append(title,detail,small);area.append(box);
+if(historyMode==='daily'){
+selected.forEach(e=>area.append(makeEventCard(e)));
+return;
+}
+let heading=document.createElement('h3');heading.textContent=tr('dailyBreakdown');area.append(heading);
+let grouped={};
+selected.forEach(e=>{if(!grouped[e.date])grouped[e.date]=[];grouped[e.date].push(e)});
+Object.keys(grouped).sort((a,b)=>b.localeCompare(a)).forEach(day=>{
+let group=document.createElement('div');group.className='day-group';
+let h=document.createElement('h4');h.textContent=dateLabel(day)+' · '+grouped[day].length+' '+tr('taskCount');
+group.append(h);
+grouped[day].sort((a,b)=>b.timestamp-a.timestamp).forEach(e=>group.append(makeEventCard(e)));
+area.append(group);
 });
 }
 function exportData(){
-let backup={app:'Sam Game Agent',version:2,game:currentGame,language:lang,exportedAt:new Date().toISOString(),heroes,squads,tasks,events,workStatus:getWorkStatus()};
+let backup={app:'Sam Game Agent',version:3,game:currentGame,language:lang,exportedAt:new Date().toISOString(),heroes,squads,tasks,events,workStatus:getWorkStatus()};
 let blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
 let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='Sam-Backup-'+currentGame.replace(/\s/g,'-')+'.json';a.click();URL.revokeObjectURL(url);
 }
